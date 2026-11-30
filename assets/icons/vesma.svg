@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Vesma Agent Memory">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1026"/>
+      <stop offset="0.5" stop-color="#161a3a"/>
+      <stop offset="1" stop-color="#0a0c1f"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3d795"/>
+      <stop offset="0.45" stop-color="#d8b96a"/>
+      <stop offset="1" stop-color="#b8923c"/>
+    </linearGradient>
+    <radialGradient id="glowGold" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f6dca0" stop-opacity="0.9"/>
+      <stop offset="0.4" stop-color="#d8b96a" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#d8b96a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#9af2e8" stop-opacity="0.9"/>
+      <stop offset="0.4" stop-color="#5fd0c5" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#5fd0c5" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>
+  <g stroke="#d8b96a" stroke-opacity="0.4" stroke-width="1.6">
+    <line x1="46" y1="40" x2="64" y2="56"/><line x1="82" y1="40" x2="64" y2="56"/>
+    <line x1="36" y1="62" x2="64" y2="56"/><line x1="92" y1="62" x2="64" y2="56"/>
+    <line x1="46" y1="40" x2="36" y2="62"/><line x1="82" y1="40" x2="92" y2="62"/>
+    <line x1="36" y1="62" x2="50" y2="84"/><line x1="92" y1="62" x2="78" y2="84"/>
+    <line x1="50" y1="84" x2="78" y2="84"/>
+  </g>
+  <circle cx="64" cy="56" r="14" fill="url(#glowGold)"/>
+  <circle cx="64" cy="56" r="7" fill="url(#gold)"/>
+  <g fill="url(#gold)">
+    <circle cx="46" cy="40" r="4.5"/><circle cx="82" cy="40" r="4.5"/>
+    <circle cx="36" cy="62" r="4"/><circle cx="92" cy="62" r="4"/>
+  </g>
+  <circle cx="50" cy="84" r="5" fill="url(#glowCyan)"/><circle cx="50" cy="84" r="3.2" fill="#5fd0c5"/>
+  <circle cx="78" cy="84" r="5" fill="url(#glowCyan)"/><circle cx="78" cy="84" r="3.2" fill="#5fd0c5"/>
+  <g fill="none" stroke="#d8b96a" stroke-width="2" stroke-opacity="0.55">
+    <path d="M28 108 v-8 h16 v8 h-10 v-4 h6"/>
+    <path d="M64 100 v8 h16 v-8 h-10 v4 h6"/>
+  </g>
+</svg>

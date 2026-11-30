@@ -29,7 +29,9 @@ die() { printf '[build] ОШИБКА: %s\n' "$*" >&2; exit 1; }
 # ---------- gcw: union всех департаментов в один плагин ----------
 build_gcw() {
   local OUT="$PLUGINS/gcw"
-  rm -rf "$OUT"
+  # Готовим только генерируемые подкаталоги: рукописный .zcode-plugin/plugin.json
+  # и README переживают пересборку.
+  rm -rf "$OUT/skills" "$OUT/agents" "$OUT/commands"
   mkdir -p "$OUT/skills" "$OUT/agents" "$OUT/commands" "$OUT/.zcode-plugin"
 
   local dept skill total_skills=0 dup_skills=0 total_agents=0 total_cmds=0
@@ -69,15 +71,17 @@ build_gcw() {
     fi
   done
 
-  # LICENSE канонического репо едет вместе с контентом
+  # LICENSE канонического репо + пользовательская страница плагина
   [ -f "$GCW_SRC/LICENSE" ] && cp "$GCW_SRC/LICENSE" "$OUT/LICENSE"
+  [ -f "$REPO_ROOT/tools/templates/gcw-README.md" ] && cp "$REPO_ROOT/tools/templates/gcw-README.md" "$OUT/README.md"
   log "gcw: skills=$total_skills (дублей пропущено $dup_skills), agents=$total_agents, commands=$total_cmds"
 }
 
 # ---------- vesma: плоские .md → каталоги + MCP из манифеста-шаблона ----------
 build_vesma() {
   local OUT="$PLUGINS/vesma"
-  rm -rf "$OUT"
+  # Аналогично: манифест и README не пересоздаются, только генерируемые skills/.
+  rm -rf "$OUT/skills"
   mkdir -p "$OUT/skills" "$OUT/.zcode-plugin"
 
   local src total=0
@@ -89,13 +93,17 @@ build_vesma() {
     total=$((total + 1))
   done
 
-  # скилл настройки коннектора переезжает из старого vesma-connector
-  local OLD="$PLUGINS/vesma-connector/skills/vesma"
-  [ -f "$OLD/SKILL.md" ] && cp -r "$OLD" "$OUT/skills/vesma-connector"
+  # скилл настройки коннектора: каталог = имени скилла в frontmatter
+  local OLD="$REPO_ROOT/tools/templates/vesma-connector"
+  if [ -d "$OLD" ]; then
+    cp -r "$OLD" "$OUT/skills/vesma"
+    total=$((total + 1))
+  fi
 
-  # LICENSE канонического репо
+  # LICENSE канонического репо + пользовательская страница плагина
   [ -f "$VESMA_SRC/LICENSE" ] && cp "$VESMA_SRC/LICENSE" "$OUT/LICENSE"
-  log "vesma: skills=$total (+1 setup)"
+  [ -f "$REPO_ROOT/tools/templates/vesma-README.md" ] && cp "$REPO_ROOT/tools/templates/vesma-README.md" "$OUT/README.md"
+  log "vesma: skills=$total"
 }
 
 build_gcw

@@ -1,7 +1,7 @@
 {
   "name": "korrnals-community",
   "displayName": "Korrnals Community",
-  "description": "Korrnals community plugins: Google Workspace MCP bridge, Vesma memory connector.",
+  "description": "Korrnals community plugins: Google Workspace MCP bridge, GCW IT-team workflow, Vesma agent memory.",
   "plugins": [
     {
       "name": "google-workspace",
@@ -18,16 +18,30 @@
       "category": "productivity"
     },
     {
-      "name": "vesma-connector",
-      "source": "./vesma-connector",
-      "version": "0.1.0",
-      "description": "Connect a self-hosted Vesma memory/knowledge server (long-term memory, project graph, awareness) to ZCode via its MCP endpoint.",
-      "displayName": "Vesma Connector",
+      "name": "gcw",
+      "source": "./gcw",
+      "version": "0.2.0",
+      "description": "GCW — General Coding Workflow: full IT-team of ZCode subagents (46 specialists across 21 departments), 124 workflow skills and 9 slash commands. Built from the canonical GCW repository by tools/build.sh.",
+      "displayName": "GCW IT-Team",
+      "displayName_i18n": {
+        "ru-RU": "GCW — IT-команда"
+      },
+      "description_i18n": {
+        "ru-RU": "GCW — General Coding Workflow: полноценная IT-команда субагентов ZCode (46 специалистов, 21 департамент), 124 скилла рабочих процессов и 9 слэш-команд. Собирается из канонического репозитория GCW интегратором tools/build.sh."
+      },
+      "category": "developer-tools"
+    },
+    {
+      "name": "vesma",
+      "source": "./vesma",
+      "version": "0.2.0",
+      "description": "Vesma agent memory: MCP connector for a self-hosted Vesma server (long-term memory, project graph, awareness) plus the full vesma-* skill set for memory operations discipline.",
+      "displayName": "Vesma Agent Memory",
       "displayName_i18n": {
         "ru-RU": "Vesma — память для агентов"
       },
       "description_i18n": {
-        "ru-RU": "Подключает самостоятельно развёрнутый сервер памяти Vesma (долгосрочная память, граф проекта, awareness) к ZCode через его MCP-эндпоинт."
+        "ru-RU": "Память для агентов Vesma: MCP-коннектор к самостоятельно развёрнутому серверу Vesma (долгосрочная память, граф проекта, awareness) плюс полный набор скиллов vesma-* для дисциплины работы с памятью."
       },
       "category": "productivity"
     }

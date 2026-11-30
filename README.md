@@ -28,9 +28,13 @@
 - Деструктивные тулзы выключены по умолчанию (`trash_*, mark_*_spam, create_filter`); любой набор тулзов настраивается масками в настройках плагина.
 - Нужен OAuth-клиент Google с галкой «Use this client for an AI-powered agent» и redirect URI для каждого сервиса — полная инструкция в скилле `google-workspace-setup` после установки.
 
-### [Vesma Connector](plugins/vesma-connector/)
+### [Vesma — память для агентов](plugins/vesma/)
 
-Подключает самостоятельно развёрнутый сервер памяти Vesma: долгосрочная память с семантическим поиском, чекпоинты сессий, граф кода проекта, awareness параллельных сессий, lossless-сжатие контекста.
+MCP-коннектор к самостоятельно развёрнутому серверу памяти [Vesma](https://github.com/vesmaro/vesma) (долгосрочная память с семантическим поиском, чекпоинты сессий, граф кода проекта, awareness параллельных сессий, lossless-сжатие контекста) **плюс** полный набор скиллов `vesma-*` (19) — дисциплина работы с памятью: тег-контракт, чекпоинты, recall-before-reread, домкепинг и т.д. Always-on гейты в `AGENTS.md` ставятся серверным установщиком (`vesma integration setup`) отдельно.
+
+### [GCW — IT-команда](plugins/gcw/)
+
+[GCW](https://github.com/Korrnals/GCW) (General Coding Workflow) целиком в виде плагина: **46 субагентов** — специалисты 21 департамента (инженерия, фронтенд, QA, безопасность, ML, продукт, дизайн, исследование, SRE…), **124 скилла** рабочих процессов и **9 слэш-команд** (`/gcw-tasks`, `/gcw-review`, `/gcw-research`…). Заметка: канонический репозиторий GCW приватный — содержимое плагина публикуется этим маркетплейсом по решению владельца.
 
 ## Для контрибьюторов
 
@@ -40,10 +44,19 @@
 plugins/
   marketplace.json      # каталог маркетплейса (имя, версии, отображение)
   google-workspace/     # .zcode-plugin/plugin.json + mcp/run.sh + vendor/ + skills/
-  vesma-connector/      # .zcode-plugin/plugin.json + skills/
+  gcw/                  # собранный из канонического GCW (skills + agents + commands)
+  vesma/                # собранный из vesma/integrations + MCP-коннектор
+tools/
+  build.sh              # интегратор: пересборка gcw/vesma из канонических репо
 ```
 
-Добавление/обновление плагина:
+**Обновление собранных плагинов** (gcw, vesma) — перезапусти интегратор, обнови версии в манифестах и `marketplace.json`, закоммить:
+
+```bash
+tools/build.sh     # GCW_SRC=… VESMA_SRC=… — пути источников
+```
+
+Добавление/обновление остальных плагинов:
 
 1. Внесите изменения в каталог плагина; поднимите `version` в `.zcode-plugin/plugin.json`.
 2. Синхронизируйте `version`/`description` записи в `plugins/marketplace.json`.

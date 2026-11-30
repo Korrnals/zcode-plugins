@@ -10,13 +10,13 @@
 
 ## Установка
 
-1. Склонируйте репозиторий (или укажите его URL / локальный путь напрямую):
-   ```bash
-   git clone <repo-url>
+1. В ZCode: **Settings → Plugin Management → вкладка Discover → «+» → Add Plugin Marketplace** → вставьте URL репозитория:
    ```
-2. В ZCode: **Settings → Plugin Management → вкладка Discover → «+» → Add Plugin Marketplace** → вставьте путь к папке `plugins/` (или URL репозитория).
-3. **Personal → Korrnals Community → плагин → Install**.
-4. Заполните настройки плагина: **Plugin Management → плагин → advanced settings**.
+   https://github.com/Korrnals/zcode-plugins
+   ```
+   (или локальный путь к клону репо — каталог `marketplace.json` лежит в корне).
+2. **Personal → Korrnals Community → плагин → Install**.
+3. Заполните настройки плагина: **Plugin Management → плагин → advanced settings**.
 
 ## Плагины
 

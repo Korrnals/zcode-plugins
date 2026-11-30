@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "google-workspace",
-      "source": "./google-workspace",
+      "source": "./plugins/google-workspace",
       "version": "0.1.0",
       "description": "Connect Google Workspace (Gmail, Drive, Calendar, Docs, Sheets, Slides, Chat, Tasks, People) to ZCode via Google's official remote MCP servers. OAuth handled by a bundled mcp-remote bridge; destructive tools disabled by default; per-tool toggles via plugin settings.",
       "displayName": "Google Workspace MCP",
@@ -19,7 +19,7 @@
     },
     {
       "name": "gcw",
-      "source": "./gcw",
+      "source": "./plugins/gcw",
       "version": "0.2.0",
       "description": "GCW — General Coding Workflow: full IT-team of ZCode subagents (46 specialists across 21 departments), 124 workflow skills and 9 slash commands. Built from the canonical GCW repository by tools/build.sh.",
       "displayName": "GCW IT-Team",
@@ -33,7 +33,7 @@
     },
     {
       "name": "vesma",
-      "source": "./vesma",
+      "source": "./plugins/vesma",
       "version": "0.2.0",
       "description": "Vesma agent memory: MCP connector for a self-hosted Vesma server (long-term memory, project graph, awareness) plus the full vesma-* skill set for memory operations discipline.",
       "displayName": "Vesma Agent Memory",

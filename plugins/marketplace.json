@@ -1,0 +1,35 @@
+{
+  "name": "korrnals-community",
+  "displayName": "Korrnals Community",
+  "description": "Korrnals community plugins: Google Workspace MCP bridge, Vesma memory connector.",
+  "plugins": [
+    {
+      "name": "google-workspace",
+      "source": "./google-workspace",
+      "version": "0.1.0",
+      "description": "Connect Google Workspace (Gmail, Drive, Calendar, Docs, Sheets, Slides, Chat, Tasks, People) to ZCode via Google's official remote MCP servers. OAuth handled by a bundled mcp-remote bridge; destructive tools disabled by default; per-tool toggles via plugin settings.",
+      "displayName": "Google Workspace MCP",
+      "displayName_i18n": {
+        "ru-RU": "Google Workspace MCP"
+      },
+      "description_i18n": {
+        "ru-RU": "Подключает Google Workspace (Gmail, Drive, Calendar, Docs, Sheets, Slides, Chat, Tasks, People) к ZCode через официальные MCP-серверы Google. OAuth через встроенный мост mcp-remote; деструктивные тулзы выключены по умолчанию; включение/отключение отдельных тулзов — в настройках плагина."
+      },
+      "category": "productivity"
+    },
+    {
+      "name": "vesma-connector",
+      "source": "./vesma-connector",
+      "version": "0.1.0",
+      "description": "Connect a self-hosted Vesma memory/knowledge server (long-term memory, project graph, awareness) to ZCode via its MCP endpoint.",
+      "displayName": "Vesma Connector",
+      "displayName_i18n": {
+        "ru-RU": "Vesma — память для агентов"
+      },
+      "description_i18n": {
+        "ru-RU": "Подключает самостоятельно развёрнутый сервер памяти Vesma (долгосрочная память, граф проекта, awareness) к ZCode через его MCP-эндпоинт."
+      },
+      "category": "productivity"
+    }
+  ]
+}

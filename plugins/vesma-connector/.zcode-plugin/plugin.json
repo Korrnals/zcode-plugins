@@ -1,0 +1,41 @@
+{
+  "name": "vesma-connector",
+  "version": "0.1.0",
+  "description": "Connect a self-hosted Vesma memory/knowledge server (long-term memory, project graph, awareness) to ZCode via its MCP endpoint.",
+  "description_i18n": {
+    "en": "Connect a self-hosted Vesma memory/knowledge server (long-term memory, project graph, awareness) to ZCode via its MCP endpoint.",
+    "ru-RU": "Подключает самостоятельно развёрнутый сервер памяти Vesma (долгосрочная память, граф проекта, awareness) к ZCode через его MCP-эндпоинт."
+  },
+  "author": {
+    "name": "Korrnals"
+  },
+  "license": "MIT",
+  "userConfig": {
+    "vesmaUrl": {
+      "type": "string",
+      "title": "Vesma MCP URL",
+      "description": "Адрес MCP-эндпоинта вашего сервера Vesma, например http://127.0.0.1:8789/mcp/",
+      "default": "http://127.0.0.1:8789/mcp/",
+      "required": true
+    },
+    "vesmaToken": {
+      "type": "string",
+      "title": "Bearer token",
+      "description": "Токен доступа к MCP-эндпоинту Vesma (если сервер работает с аутентификацией). Хранится как sensitive-значение. Пустое значение (по умолчанию) — заголовок Authorization уходит пустым, сервер без аутентификации его игнорирует.",
+      "default": "",
+      "required": false,
+      "sensitive": true
+    }
+  },
+  "mcpServers": {
+    "vesma": {
+      "type": "http",
+      "url": "${user_config.vesmaUrl}",
+      "headers": {
+        "Authorization": "Bearer ${user_config.vesmaToken}"
+      },
+      "timeoutMs": 30000
+    }
+  },
+  "skills": "./skills"
+}

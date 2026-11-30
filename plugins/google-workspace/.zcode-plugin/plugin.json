@@ -1,0 +1,144 @@
+{
+  "name": "google-workspace",
+  "version": "0.1.0",
+  "description": "Connect Google Workspace (Gmail, Drive, Calendar, Docs, Sheets, Slides, Chat, Tasks, People) to ZCode via Google's official remote MCP servers. OAuth handled by a bundled mcp-remote bridge; destructive tools disabled by default; per-tool toggles via plugin settings.",
+  "description_i18n": {
+    "en": "Connect Google Workspace (Gmail, Drive, Calendar, Docs, Sheets, Slides, Chat, Tasks, People) to ZCode via Google's official remote MCP servers. OAuth handled by a bundled mcp-remote bridge; destructive tools disabled by default; per-tool toggles via plugin settings.",
+    "ru-RU": "Подключает Google Workspace (Gmail, Drive, Calendar, Docs, Sheets, Slides, Chat, Tasks, People) к ZCode через официальные MCP-серверы Google. OAuth через встроенный мост mcp-remote; деструктивные тулзы выключены по умолчанию; включение/отключение отдельных тулзов — в настройках плагина."
+  },
+  "author": {
+    "name": "Korrnals"
+  },
+  "license": "MIT",
+  "skills": "./skills",
+  "userConfig": {
+    "clientId": {
+      "type": "string",
+      "title": "Google OAuth Client ID",
+      "description": "Client ID из Google Cloud Console (Google Auth Platform → Clients, тип Web application, галка «Use this client for an AI-powered agent»). Один клиент подходит для всех сервисов Google в этом плагине.",
+      "required": true
+    },
+    "clientSecret": {
+      "type": "string",
+      "title": "Google OAuth Client Secret",
+      "description": "Client Secret того же OAuth-клиента. Хранится в зашифрованных настройках плагина и не попадает в файлы конфигурации.",
+      "required": true,
+      "sensitive": true
+    },
+    "disabledTools": {
+      "type": "string",
+      "title": "Выключенные тулзы (маски через запятую)",
+      "description": "Wildcard-маски имён тулзов, которые агент не должен иметь. Применяется ко всем сервисам плагина. Пример: trash_*,mark_*_spam,create_filter выключает удаление писем, спам-метки и фильтры Gmail.",
+      "default": "trash_*,mark_*_spam,create_filter"
+    }
+  },
+  "mcpServers": {
+    "gmail": {
+      "type": "stdio",
+      "command": "bash",
+      "args": ["${ZCODE_PLUGIN_ROOT}/mcp/run.sh", "gmail"],
+      "env": {
+        "GW_CLIENT_ID": "${user_config.clientId}",
+        "GW_CLIENT_SECRET": "${user_config.clientSecret}",
+        "GW_DISABLED_TOOLS": "${user_config.disabledTools}"
+      },
+      "timeoutMs": 120000
+    },
+    "drive": {
+      "type": "stdio",
+      "enabled": false,
+      "command": "bash",
+      "args": ["${ZCODE_PLUGIN_ROOT}/mcp/run.sh", "drive"],
+      "env": {
+        "GW_CLIENT_ID": "${user_config.clientId}",
+        "GW_CLIENT_SECRET": "${user_config.clientSecret}",
+        "GW_DISABLED_TOOLS": "${user_config.disabledTools}"
+      },
+      "timeoutMs": 120000
+    },
+    "calendar": {
+      "type": "stdio",
+      "enabled": false,
+      "command": "bash",
+      "args": ["${ZCODE_PLUGIN_ROOT}/mcp/run.sh", "calendar"],
+      "env": {
+        "GW_CLIENT_ID": "${user_config.clientId}",
+        "GW_CLIENT_SECRET": "${user_config.clientSecret}",
+        "GW_DISABLED_TOOLS": "${user_config.disabledTools}"
+      },
+      "timeoutMs": 120000
+    },
+    "docs": {
+      "type": "stdio",
+      "enabled": false,
+      "command": "bash",
+      "args": ["${ZCODE_PLUGIN_ROOT}/mcp/run.sh", "docs"],
+      "env": {
+        "GW_CLIENT_ID": "${user_config.clientId}",
+        "GW_CLIENT_SECRET": "${user_config.clientSecret}",
+        "GW_DISABLED_TOOLS": "${user_config.disabledTools}"
+      },
+      "timeoutMs": 120000
+    },
+    "sheets": {
+      "type": "stdio",
+      "enabled": false,
+      "command": "bash",
+      "args": ["${ZCODE_PLUGIN_ROOT}/mcp/run.sh", "sheets"],
+      "env": {
+        "GW_CLIENT_ID": "${user_config.clientId}",
+        "GW_CLIENT_SECRET": "${user_config.clientSecret}",
+        "GW_DISABLED_TOOLS": "${user_config.disabledTools}"
+      },
+      "timeoutMs": 120000
+    },
+    "slides": {
+      "type": "stdio",
+      "enabled": false,
+      "command": "bash",
+      "args": ["${ZCODE_PLUGIN_ROOT}/mcp/run.sh", "slides"],
+      "env": {
+        "GW_CLIENT_ID": "${user_config.clientId}",
+        "GW_CLIENT_SECRET": "${user_config.clientSecret}",
+        "GW_DISABLED_TOOLS": "${user_config.disabledTools}"
+      },
+      "timeoutMs": 120000
+    },
+    "chat": {
+      "type": "stdio",
+      "enabled": false,
+      "command": "bash",
+      "args": ["${ZCODE_PLUGIN_ROOT}/mcp/run.sh", "chat"],
+      "env": {
+        "GW_CLIENT_ID": "${user_config.clientId}",
+        "GW_CLIENT_SECRET": "${user_config.clientSecret}",
+        "GW_DISABLED_TOOLS": "${user_config.disabledTools}"
+      },
+      "timeoutMs": 120000
+    },
+    "tasks": {
+      "type": "stdio",
+      "enabled": false,
+      "command": "bash",
+      "args": ["${ZCODE_PLUGIN_ROOT}/mcp/run.sh", "tasks"],
+      "env": {
+        "GW_CLIENT_ID": "${user_config.clientId}",
+        "GW_CLIENT_SECRET": "${user_config.clientSecret}",
+        "GW_DISABLED_TOOLS": "${user_config.disabledTools}"
+      },
+      "timeoutMs": 120000
+    },
+    "people": {
+      "type": "stdio",
+      "enabled": false,
+      "command": "bash",
+      "args": ["${ZCODE_PLUGIN_ROOT}/mcp/run.sh", "people"],
+      "env": {
+        "GW_CLIENT_ID": "${user_config.clientId}",
+        "GW_CLIENT_SECRET": "${user_config.clientSecret}",
+        "GW_DISABLED_TOOLS": "${user_config.disabledTools}"
+      },
+      "timeoutMs": 120000
+    }
+  }
+}

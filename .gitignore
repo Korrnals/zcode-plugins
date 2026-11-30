@@ -1,0 +1,13 @@
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+*.swp
+.idea/
+.vscode/
+
+# Local artifacts (креды и токены живут вне репозитория)
+*.log
+*.tmp

@@ -111,6 +111,10 @@ fi
 # Атомарная запись, права 0600 независимо от предыдущего состояния файла.
 mkdir -p "$CONF_DIR"
 chmod 700 "$CONF_DIR" 2>/dev/null || true
+# Каталог токен-кэша mcp-remote создаём заранее с 700: сам он делает 755,
+# а там лежат refresh-токены.
+mkdir -p "$HOME/.mcp-auth/mcp-remote-v1"
+chmod 700 "$HOME/.mcp-auth" "$HOME/.mcp-auth/mcp-remote-v1" 2>/dev/null || true
 OLD_UMASK="$(umask)"
 umask 177
 printf '{"client_id":"%s","client_secret":"%s"}\n' "$GW_CLIENT_ID" "$GW_CLIENT_SECRET" > "$CLIENT_FILE.tmp.$$"

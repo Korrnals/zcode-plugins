@@ -6,50 +6,71 @@
     {
       "name": "google-workspace",
       "source": "./plugins/google-workspace",
-      "version": "0.1.2",
-      "description": "Gmail, Drive, Calendar, Docs, Sheets, Slides, Chat, Tasks and People in ZCode via Google's official remote MCP servers. OAuth with automatic token refresh; destructive tools disabled out of the box; per-tool toggles via plugin settings.",
+      "version": "0.1.3",
+      "description": "Gmail, Drive, Calendar, Docs, Sheets, Slides, Chat, Tasks and People directly in ZCode via Google's official remote MCP servers. One-time browser OAuth with automatic token refresh; destructive tools (trash, spam, filters) are disabled out of the box and every tool can be toggled with wildcard masks. Source & docs: https://github.com/Korrnals/zcode-plugins/tree/main/plugins/google-workspace - Google setup guide: https://developers.google.com/workspace/guides/configure-mcp-servers",
       "displayName": "Google Workspace MCP",
-      "displayName_i18n": {
-        "ru-RU": "Google Workspace MCP"
-      },
       "description_i18n": {
-        "ru-RU": "Gmail, Drive, Calendar, Docs, Sheets, Slides, Chat, Tasks и People прямо в ZCode через официальные MCP-серверы Google. OAuth с автообновлением токенов; деструктивные тулзы выключены из коробки; управление отдельными тулзами — в настройках плагина."
+        "ru-RU": "Gmail, Drive, Calendar, Docs, Sheets, Slides, Chat, Tasks и People прямо в ZCode через официальные MCP-серверы Google. Однократная OAuth-авторизация через браузер с автообновлением токенов; деструктивные тулзы выключены из коробки. Доки: https://github.com/Korrnals/zcode-plugins/tree/main/plugins/google-workspace"
+      },
+      "author": {
+        "name": "Korrnals",
+        "url": "https://github.com/Korrnals"
       },
       "category": "productivity",
       "icon": "https://raw.githubusercontent.com/Korrnals/zcode-plugins/main/assets/icons/google-workspace.svg",
-      "homepage": "https://github.com/Korrnals/zcode-plugins/tree/main/plugins/google-workspace"
+      "homepage": "https://github.com/Korrnals/zcode-plugins/blob/main/plugins/google-workspace/README.md",
+      "examplePrompts": [
+        "Authorize my Google account via browser and show my 5 most recent unread emails",
+        "Summarize today's inbox and draft replies to anything from my team",
+        "Find the latest invoice from Acme and tell me the total amount",
+        "Create a draft to alex@example.com saying I approve the marketing plan"
+      ]
     },
     {
       "name": "gcw",
       "source": "./plugins/gcw",
-      "version": "0.2.1",
-      "description": "GCW — General Coding Workflow: a full IT-team of ZCode subagents (46 specialists across 21 departments), 124 workflow skills and 9 slash commands. Chief of Staff routes your task to the right senior; built from the canonical GCW repository by tools/build.sh.",
+      "version": "0.2.2",
+      "description": "GCW - General Coding Workflow: a full IT-team of 46 ZCode subagents across 21 departments (engineering, frontend, QA, security, ML, product, design, research, SRE) with 124 workflow skills and 9 slash commands. Chief of Staff routes any task to the right senior; releases follow the GWS release train. Source & docs: https://github.com/Korrnals/zcode-plugins/tree/main/plugins/gcw - canonical project: https://github.com/Korrnals/GCW",
       "displayName": "GCW IT-Team",
-      "displayName_i18n": {
-        "ru-RU": "GCW — IT-команда"
-      },
       "description_i18n": {
-        "ru-RU": "GCW — General Coding Workflow: полноценная IT-команда субагентов ZCode (46 специалистов, 21 департамент), 124 скилла рабочих процессов и 9 слэш-команд. Chief of Staff направит задачу нужному senior'у; собирается из канонического репозитория GCW интегратором tools/build.sh."
+        "ru-RU": "GCW - General Coding Workflow: полноценная IT-команда субагентов ZCode (46 специалистов, 21 департамент), 124 скилла рабочих процессов и 9 слэш-команд. Chief of Staff направит задачу нужному senior'у. Доки: https://github.com/Korrnals/zcode-plugins/tree/main/plugins/gcw"
+      },
+      "author": {
+        "name": "Korrnals",
+        "url": "https://github.com/Korrnals"
       },
       "category": "developer-tools",
       "icon": "https://raw.githubusercontent.com/Korrnals/zcode-plugins/main/assets/icons/gcw.svg",
-      "homepage": "https://github.com/Korrnals/zcode-plugins/tree/main/plugins/gcw"
+      "homepage": "https://github.com/Korrnals/zcode-plugins/blob/main/plugins/gcw/README.md",
+      "examplePrompts": [
+        "Use the GCW team: add rate limiting to the API - implementation, tests and a review wave",
+        "/gcw-tasks show the current project board",
+        "Assemble a research wave: compare vector databases and recommend one with tradeoffs",
+        "Run a code review of the current diff with security and QA specialists"
+      ]
     },
     {
       "name": "vesma",
       "source": "./plugins/vesma",
-      "version": "0.2.1",
-      "description": "Long-term memory for your agent: MCP connector to a self-hosted Vesma server (semantic memory, session checkpoints, project graph, parallel-session awareness, lossless context compression) plus the full vesma-* skill set.",
+      "version": "0.2.2",
+      "description": "Long-term memory for your agent: MCP connector to a self-hosted Vesma server (semantic memory with hybrid search, session checkpoints that survive compaction, project code graph, parallel-session awareness, lossless context compression) plus the full vesma-* skill set for memory discipline. Source & docs: https://github.com/Korrnals/zcode-plugins/tree/main/plugins/vesma - server project: https://github.com/vesmaro/vesma",
       "displayName": "Vesma Agent Memory",
-      "displayName_i18n": {
-        "ru-RU": "Vesma — память для агентов"
-      },
       "description_i18n": {
-        "ru-RU": "Долгосрочная память для агента: MCP-коннектор к самостоятельно развёрнутому серверу Vesma (семантическая память, чекпоинты сессий, граф проекта, awareness параллельных сессий, lossless-сжатие контекста) плюс полный набор скиллов vesma-*."
+        "ru-RU": "Долгосрочная память для агента: MCP-коннектор к самостоятельно развёрнутому серверу Vesma (семантическая память, чекпоинты сессий, граф проекта, awareness параллельных сессий, lossless-сжатие контекста) плюс полный набор скиллов vesma-*. Доки: https://github.com/vesmaro/vesma"
+      },
+      "author": {
+        "name": "Korrnals",
+        "url": "https://github.com/Korrnals"
       },
       "category": "productivity",
       "icon": "https://raw.githubusercontent.com/Korrnals/zcode-plugins/main/assets/icons/vesma.svg",
-      "homepage": "https://github.com/Korrnals/zcode-plugins/tree/main/plugins/vesma"
+      "homepage": "https://github.com/Korrnals/zcode-plugins/blob/main/plugins/vesma/README.md",
+      "examplePrompts": [
+        "Remember: we chose PostgreSQL over MongoDB because of JSONB index performance",
+        "What did we decide about the rate limiter last week, and why?",
+        "Recall the payments project context and continue where we stopped",
+        "Save a checkpoint: current goal, progress and open questions"
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "name": "google-workspace",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Connect Google Workspace (Gmail, Drive, Calendar, Docs, Sheets, Slides, Chat, Tasks, People) to ZCode via Google's official remote MCP servers. OAuth handled by a bundled mcp-remote bridge; destructive tools disabled by default; per-tool toggles via plugin settings.",
   "description_i18n": {
     "en": "Connect Google Workspace (Gmail, Drive, Calendar, Docs, Sheets, Slides, Chat, Tasks, People) to ZCode via Google's official remote MCP servers. OAuth handled by a bundled mcp-remote bridge; destructive tools disabled by default; per-tool toggles via plugin settings.",
@@ -16,13 +16,13 @@
     "clientId": {
       "type": "string",
       "title": "Google OAuth Client ID",
-      "description": "From Google Cloud Console - APIs & Services - Credentials - OAuth client ID (Web application). Enable \"Use this client for an AI-powered agent\" on the client. Redirect URI to register: http://localhost:3334/oauth/callback. Paste the Client ID here (…apps.googleusercontent.com).",
+      "description": "STEP 1: enable both APIs (one click each): console.cloud.google.com/apis/library/gmail.googleapis.com and .../gmailmcp.googleapis.com. STEP 2: configure consent at console.cloud.google.com/auth (External, add yourself to Test users). STEP 3: create the client at console.cloud.google.com/auth/clients/create - type Web application, redirect URI http://localhost:3334/oauth/callback, toggle ON \"Use this client for an AI-powered agent\". Paste the Client ID (…apps.googleusercontent.com) here.",
       "required": true
     },
     "clientSecret": {
       "type": "string",
       "title": "Google OAuth Client Secret",
-      "description": "The client secret of the same OAuth client (starts with GOCSPX-). After filling BOTH fields, restart the session: the Google sign-in opens in your browser automatically. Manual re-auth anytime: /google-workspace-auth",
+      "description": "The client secret of the same OAuth client (starts with GOCSPX-). After pasting BOTH values: Save configuration, then restart the session - the Google sign-in opens in your browser automatically. Manual re-auth anytime: /google-workspace-auth",
       "required": true,
       "sensitive": true
     },

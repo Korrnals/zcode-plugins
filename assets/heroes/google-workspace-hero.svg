@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420">
+  <defs>
+    <linearGradient id="gh-bg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="420">
+      <stop offset="0" stop-color="#e8f0fe"/>
+      <stop offset="0.55" stop-color="#d2e3fc"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="420" fill="url(#gh-bg)"/>
+
+  <!-- thin outline envelopes, edges only -->
+  <g fill="none" stroke="#4285F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <g opacity="0.35">
+      <rect x="70" y="140" width="58" height="42" rx="4"/>
+      <path d="M73 145 L99 165 L125 145"/>
+    </g>
+    <g opacity="0.26">
+      <rect x="118" y="252" width="44" height="32" rx="3"/>
+      <path d="M121 258 L140 271 L159 258"/>
+    </g>
+    <g opacity="0.32" transform="rotate(5 1107 201)">
+      <rect x="1078" y="180" width="58" height="42" rx="4"/>
+      <path d="M1081 185 L1107 205 L1133 185"/>
+    </g>
+    <g opacity="0.24">
+      <rect x="1042" y="76" width="44" height="32" rx="3"/>
+      <path d="M1045 82 L1064 95 L1083 82"/>
+    </g>
+  </g>
+
+  <!-- four-color Google dots, scattered near edges and corners -->
+  <circle cx="36" cy="44" r="4" fill="#4285F4" opacity="0.7"/>
+  <circle cx="64" cy="28" r="3.5" fill="#EA4335" opacity="0.6"/>
+  <circle cx="92" cy="52" r="3.5" fill="#FBBC04" opacity="0.6"/>
+  <circle cx="66" cy="76" r="4" fill="#34A853" opacity="0.7"/>
+  <circle cx="40" cy="212" r="3" fill="#4285F4" opacity="0.55"/>
+  <circle cx="26" cy="248" r="2.5" fill="#EA4335" opacity="0.5"/>
+  <circle cx="54" cy="288" r="3" fill="#FBBC04" opacity="0.55"/>
+  <circle cx="48" cy="388" r="3" fill="#FBBC04" opacity="0.5"/>
+  <circle cx="86" cy="366" r="3.5" fill="#34A853" opacity="0.55"/>
+  <circle cx="1104" cy="36" r="3.5" fill="#EA4335" opacity="0.6"/>
+  <circle cx="1146" cy="62" r="3" fill="#FBBC04" opacity="0.55"/>
+  <circle cx="1176" cy="30" r="3" fill="#34A853" opacity="0.6"/>
+  <circle cx="1168" cy="242" r="4" fill="#4285F4" opacity="0.65"/>
+  <circle cx="1150" cy="288" r="3" fill="#34A853" opacity="0.55"/>
+  <circle cx="1092" cy="368" r="4" fill="#4285F4" opacity="0.7"/>
+  <circle cx="1124" cy="388" r="3.5" fill="#EA4335" opacity="0.6"/>
+  <circle cx="1158" cy="362" r="3.5" fill="#FBBC04" opacity="0.6"/>
+  <circle cx="1182" cy="394" r="4" fill="#34A853" opacity="0.7"/>
+</svg>

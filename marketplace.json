@@ -21,7 +21,8 @@
         "Authorize my Google account via browser and show my 5 most recent unread emails",
         "Summarize today's inbox and draft replies to anything from my team",
         "Create a draft to alex@example.com saying I approve the marketing plan"
-      ]
+      ],
+      "heroImage": "https://raw.githubusercontent.com/Korrnals/zcode-plugins/main/assets/heroes/google-workspace-hero.svg"
     },
     {
       "name": "gcw",
@@ -41,7 +42,8 @@
         "/gcw-tasks show the current project board",
         "Assemble a research wave: compare vector databases and recommend one with tradeoffs",
         "Run a code review of the current diff with security and QA specialists"
-      ]
+      ],
+      "heroImage": "https://raw.githubusercontent.com/Korrnals/zcode-plugins/main/assets/heroes/gcw-hero.svg"
     },
     {
       "name": "vesma",
@@ -61,7 +63,8 @@
         "What did we decide about the rate limiter last week, and why?",
         "Recall the payments project context and continue where we stopped",
         "Save a checkpoint: current goal, progress and open questions"
-      ]
+      ],
+      "heroImage": "https://raw.githubusercontent.com/Korrnals/zcode-plugins/main/assets/heroes/vesma-hero.svg"
     }
   ]
 }

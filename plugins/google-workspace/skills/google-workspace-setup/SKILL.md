@@ -10,12 +10,11 @@ This plugin connects Google's official remote MCP servers (GA: Gmail, Drive, Cal
 ## First-time setup (once)
 
 1. **Google Cloud Console** → pick or create a project (one project serves all services).
-2. Enable the APIs you need. Fast path — **Personal mode onboarding** (Quick setup), which enables the APIs and creates the OAuth client for you. Manual path via gcloud:
-   ```bash
-   gcloud services enable gmail.googleapis.com gmailmcp.googleapis.com \
-     drive.googleapis.com drivemcp.googleapis.com --project=PROJECT_ID
-   ```
-3. **OAuth consent screen** (Google Auth Platform → Branding): app name, support email, type External; add your account under Audience → Test users.
+2. Enable both APIs (one click each, deep links into your project):
+   - https://console.cloud.google.com/apis/library/gmail.googleapis.com?project=PROJECT_ID
+   - https://console.cloud.google.com/apis/library/gmailmcp.googleapis.com?project=PROJECT_ID
+   Note: the OAuth consent screen lives in a separate product now - **Google Auth Platform** (not in the dashboard Quick access tiles).
+3. **OAuth consent screen** = Google Auth Platform: https://console.cloud.google.com/auth?project=PROJECT_ID - Get started, type External, app name + your email, Create; add your account under Audience - Test users. (Google Auth Platform → Branding): app name, support email, type External; add your account under Audience → Test users.
 4. **Clients → Create Client**: type **Web application**, enable **"Use this client for an AI-powered agent"** — required, Google rejects requests without it. One client works for all services.
 5. **Redirect URI**: add one row per service you plan to enable (adding all nine at once is fine).
 

@@ -43,8 +43,8 @@ GW_CLIENT_ID="$CID" GW_CLIENT_SECRET="$CSEC" bash "$SCRIPT_DIR/run.sh" gmail &
 BRIDGE=$!
 sleep 4
 AUTHED=0
-for i in $(seq 1 60); do
-  if [ -n "$(find "$HOME/.mcp-auth/mcp-remote-v1" -type f -newermt '-5 minutes' 2>/dev/null | head -1)" ]; then
+for i in $(seq 1 120); do
+  if [ -n "$(find "$HOME/.mcp-auth/mcp-remote-v1" -type f -newermt '-10 minutes' 2>/dev/null | head -1)" ]; then
     AUTHED=1; echo "google-workspace: токен получен ✓ (кэш ~/.mcp-auth)"; break
   fi
   kill -0 "$BRIDGE" 2>/dev/null || break

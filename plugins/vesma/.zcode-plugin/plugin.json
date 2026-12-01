@@ -1,6 +1,6 @@
 {
   "name": "vesma",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Vesma agent memory: MCP connector for a self-hosted Vesma server (long-term memory, project graph, awareness) plus the full vesma-* skill set for memory operations discipline.",
   "description_i18n": {
     "en": "Vesma agent memory: MCP connector for a self-hosted Vesma server (long-term memory, project graph, awareness) plus the full vesma-* skill set for memory operations discipline.",
@@ -15,14 +15,14 @@
     "vesmaUrl": {
       "type": "string",
       "title": "Vesma MCP URL",
-      "description": "Адрес MCP-эндпоинта вашего сервера Vesma, например http://127.0.0.1:8789/mcp/",
+      "description": "MCP endpoint of your Vesma server, e.g. http://127.0.0.1:8789/mcp/ (default). Must be reachable from this machine; use HTTPS for remote hosts.",
       "default": "http://127.0.0.1:8789/mcp/",
       "required": true
     },
     "vesmaToken": {
       "type": "string",
       "title": "Bearer token",
-      "description": "Токен доступа к MCP-эндпоинту Vesma (если сервер работает с аутентификацией). Хранится как sensitive-значение. Пустое значение (по умолчанию) — заголовок Authorization уходит пустым, сервер без аутентификации его игнорирует.",
+      "description": "Bearer token if your Vesma server requires authentication (stored as a sensitive value). Empty by default - the Authorization header is sent empty and ignored by unauthenticated servers.",
       "default": "",
       "required": false,
       "sensitive": true

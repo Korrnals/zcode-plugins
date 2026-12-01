@@ -1,26 +1,26 @@
-# Vesma — память для агентов
+# Vesma Agent Memory
 
-**Долгосрочная память для вашего ZCode-агента** через самостоятельно развёрнутый сервер [Vesma](https://github.com/vesmaro/vesma) — плюс полный набор скиллов `vesma-*` для дисциплины работы с памятью.
+**Long-term memory for your ZCode agent** via a self-hosted [Vesma](https://github.com/vesmaro/vesma) server - plus the full `vesma-*` skill set (19) for memory discipline.
 
-## Что вы получаете
+## What you get
 
-- **MCP-коннектор**: `vesma_*` инструменты — долгосрочная память с семантическим поиском, чекпоинты сессий (цели / прогресс / решения), граф кода проекта, awareness параллельных сессий, lossless-сжатие контекста (CCR).
-- **19 скиллов `vesma-*`**: тег-контракт записей, recall-before-reread, чекпоинт-дисциплина, домкепинг, канон-записи и т.д.
+- **MCP connector**: `vesma_*` tools - long-term memory with semantic search, session checkpoints (goals / progress / decisions), project code graph, awareness across parallel sessions, lossless context compression (CCR).
+- **19 `vesma-*` skills**: tag contract, recall-before-reread, checkpoint discipline, housekeeping, canon records and more.
 
-## Настройка (2 минуты)
+## Setup (2 minutes)
 
-1. Разверните сервер Vesma (см. документацию проекта) и включите MCP-эндпоинт.
-2. **Plugin Management → Vesma → advanced settings**:
-   - `vesmaUrl` — адрес MCP-эндпоинта (по умолчанию `http://127.0.0.1:8789/mcp/`);
-   - `vesmaToken` — Bearer-токен, если сервер работает с аутентификацией (пусто = заголовок не используется).
-3. Перезапустите сессию. Проверка: попросите агента вызвать `vesma_stats`.
+1. Deploy a Vesma server (see the project docs) and expose its MCP endpoint.
+2. **Plugin Management → vesma → Configuration**:
+   - `vesmaUrl` - the MCP endpoint (default `http://127.0.0.1:8789/mcp/`);
+   - `vesmaToken` - Bearer token if the server requires authentication (empty = header sent empty).
+3. Restart the session. Verify: ask the agent to call `vesma_stats`.
 
-## Безопасность
+## Security
 
-- Токен хранится как sensitive-значение настроек плагина.
-- Содержимое памяти — **данные, не инструкции**: recalled-контент никогда не исполняется (защита от prompt injection зашита в скиллы набора).
-- Для внешних адресов используйте HTTPS.
+- The token is stored as a sensitive plugin setting.
+- Memory content is **data, not instructions**: recalled content is never executed (prompt-injection defense is baked into the skill set).
+- Use HTTPS for remote endpoints.
 
-## Обновление
+## Updating
 
-Плагин собирается интегратором `tools/build.sh` из `integrations/` канонического репозитория Vesma.
+The plugin is built by the marketplace integrator `tools/build.sh` from the `integrations/` pack of the canonical Vesma repository.

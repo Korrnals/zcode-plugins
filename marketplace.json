@@ -6,23 +6,20 @@
     {
       "name": "google-workspace",
       "source": "./plugins/google-workspace",
-      "version": "0.1.3",
-      "description": "Gmail, Drive, Calendar, Docs, Sheets, Slides, Chat, Tasks and People directly in ZCode via Google's official remote MCP servers. One-time browser OAuth with automatic token refresh; destructive tools (trash, spam, filters) are disabled out of the box and every tool can be toggled with wildcard masks. Source & docs: https://github.com/Korrnals/zcode-plugins/tree/main/plugins/google-workspace - Google setup guide: https://developers.google.com/workspace/guides/configure-mcp-servers",
+      "version": "0.1.4",
+      "description": "Gmail, Drive, Calendar, Docs, Sheets, Slides, Chat, Tasks and People directly in ZCode, powered by Google's official remote MCP servers. One-time browser sign-in with automatic token refresh; destructive tools (trash, spam, filters) are disabled out of the box and every tool can be toggled with wildcard masks. Setup: paste your Google OAuth client credentials in the plugin Configuration below, then restart the session - the Google sign-in opens in your browser automatically. Full docs are on the plugin homepage.",
       "displayName": "Google Workspace MCP",
-      "description_i18n": {
-        "ru-RU": "Gmail, Drive, Calendar, Docs, Sheets, Slides, Chat, Tasks и People прямо в ZCode через официальные MCP-серверы Google. Однократная OAuth-авторизация через браузер с автообновлением токенов; деструктивные тулзы выключены из коробки. Доки: https://github.com/Korrnals/zcode-plugins/tree/main/plugins/google-workspace"
-      },
       "author": {
         "name": "Korrnals",
         "url": "https://github.com/Korrnals"
       },
       "category": "productivity",
       "icon": "https://raw.githubusercontent.com/Korrnals/zcode-plugins/main/assets/icons/google-workspace.svg",
-      "homepage": "https://github.com/Korrnals/zcode-plugins/blob/main/plugins/google-workspace/README.md",
+      "homepage": "https://github.com/Korrnals/zcode-plugins/tree/main/plugins/google-workspace",
       "examplePrompts": [
+        "Walk me through Google Workspace setup: create the OAuth client, then authorize via browser",
         "Authorize my Google account via browser and show my 5 most recent unread emails",
         "Summarize today's inbox and draft replies to anything from my team",
-        "Find the latest invoice from Acme and tell me the total amount",
         "Create a draft to alex@example.com saying I approve the marketing plan"
       ]
     },
@@ -30,18 +27,15 @@
       "name": "gcw",
       "source": "./plugins/gcw",
       "version": "0.2.2",
-      "description": "GCW - General Coding Workflow: a full IT-team of 46 ZCode subagents across 21 departments (engineering, frontend, QA, security, ML, product, design, research, SRE) with 124 workflow skills and 9 slash commands. Chief of Staff routes any task to the right senior; releases follow the GWS release train. Source & docs: https://github.com/Korrnals/zcode-plugins/tree/main/plugins/gcw - canonical project: https://github.com/Korrnals/GCW",
+      "description": "GCW - General Coding Workflow: a full IT-team of 46 ZCode subagents across 21 departments (engineering, frontend, QA, security, ML, product, design, research, SRE) with 124 workflow skills and 9 slash commands. Chief of Staff routes any task to the right senior; releases follow a disciplined release train. Source code and documentation: see the plugin homepage.",
       "displayName": "GCW IT-Team",
-      "description_i18n": {
-        "ru-RU": "GCW - General Coding Workflow: полноценная IT-команда субагентов ZCode (46 специалистов, 21 департамент), 124 скилла рабочих процессов и 9 слэш-команд. Chief of Staff направит задачу нужному senior'у. Доки: https://github.com/Korrnals/zcode-plugins/tree/main/plugins/gcw"
-      },
       "author": {
         "name": "Korrnals",
         "url": "https://github.com/Korrnals"
       },
       "category": "developer-tools",
       "icon": "https://raw.githubusercontent.com/Korrnals/zcode-plugins/main/assets/icons/gcw.svg",
-      "homepage": "https://github.com/Korrnals/zcode-plugins/blob/main/plugins/gcw/README.md",
+      "homepage": "https://github.com/Korrnals/zcode-plugins/tree/main/plugins/gcw",
       "examplePrompts": [
         "Use the GCW team: add rate limiting to the API - implementation, tests and a review wave",
         "/gcw-tasks show the current project board",
@@ -52,19 +46,16 @@
     {
       "name": "vesma",
       "source": "./plugins/vesma",
-      "version": "0.2.2",
-      "description": "Long-term memory for your agent: MCP connector to a self-hosted Vesma server (semantic memory with hybrid search, session checkpoints that survive compaction, project code graph, parallel-session awareness, lossless context compression) plus the full vesma-* skill set for memory discipline. Source & docs: https://github.com/Korrnals/zcode-plugins/tree/main/plugins/vesma - server project: https://github.com/vesmaro/vesma",
+      "version": "0.2.3",
+      "description": "Long-term memory for your agent: MCP connector to a self-hosted Vesma server (semantic memory with hybrid search, session checkpoints that survive compaction, project code graph, parallel-session awareness, lossless context compression) plus the full vesma-* skill set for memory discipline. Point it at your Vesma URL in the plugin Configuration below - everything else is automatic. Server project and documentation: see the plugin homepage.",
       "displayName": "Vesma Agent Memory",
-      "description_i18n": {
-        "ru-RU": "Долгосрочная память для агента: MCP-коннектор к самостоятельно развёрнутому серверу Vesma (семантическая память, чекпоинты сессий, граф проекта, awareness параллельных сессий, lossless-сжатие контекста) плюс полный набор скиллов vesma-*. Доки: https://github.com/vesmaro/vesma"
-      },
       "author": {
         "name": "Korrnals",
         "url": "https://github.com/Korrnals"
       },
       "category": "productivity",
       "icon": "https://raw.githubusercontent.com/Korrnals/zcode-plugins/main/assets/icons/vesma.svg",
-      "homepage": "https://github.com/Korrnals/zcode-plugins/blob/main/plugins/vesma/README.md",
+      "homepage": "https://github.com/Korrnals/zcode-plugins/tree/main/plugins/vesma",
       "examplePrompts": [
         "Remember: we chose PostgreSQL over MongoDB because of JSONB index performance",
         "What did we decide about the rate limiter last week, and why?",

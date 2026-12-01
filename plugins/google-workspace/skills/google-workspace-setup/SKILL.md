@@ -1,26 +1,25 @@
 ---
 name: google-workspace-setup
-description: Настройка и эксплуатация официальных MCP-серверов Google Workspace в ZCode через плагин google-workspace: создание OAuth-клиента в Google Cloud, redirect URI, включение сервисов, выключение деструктивных тулзов, диагностика OAuth (слетающий вход, отказ в доступе). Используется при первой настройке плагина, при добавлении нового сервиса Google (drive, calendar, docs...), при проблемах авторизации или когда нужно изменить список доступных агенту тулзов.
+description: Setup and operation guide for the google-workspace plugin in ZCode - creating the Google Cloud OAuth client, redirect URIs per service, enabling extra services (Drive, Calendar, Docs...), toggling tools on/off, and diagnosing OAuth problems (expired sign-in, access denied). Use on first plugin setup, when enabling another Google service, on auth failures, or when changing which tools the agent can use.
 ---
 
-# Google Workspace MCP в ZCode
+# Google Workspace MCP in ZCode
 
-Плагин подключает официальные remote MCP-серверы Google (GA: Gmail, Drive, Calendar, Docs, Sheets, Slides, Chat, Tasks, People) через мост mcp-remote, который делает OAuth и авто-refresh токенов. Деструктивные тулзы выключаются фильтром `--ignore-tool` — выключенная тулза исчезает из набора агента и её вызов блокируется.
+This plugin connects Google's official remote MCP servers (GA: Gmail, Drive, Calendar, Docs, Sheets, Slides, Chat, Tasks, People) through an mcp-remote bridge that handles OAuth and automatic token refresh. Destructive tools are disabled by the `--ignore-tool` filter: a disabled tool disappears from the agent's toolset and its calls are blocked.
 
-## Первая настройка (один раз)
+## First-time setup (once)
 
-1. **Google Cloud Console** → проект (можно один на все сервисы).
-2. Включите API нужных сервисов. Быстро — через консоль:
-   `APIs & Services → Library` → включите `Google Mail API`, `Google Drive API`, `Google Calendar API` и т.д. по мере надобности. Плюс включите MCP-API сервисов (`gmailmcp.googleapis.com`, `drivemcp.googleapis.com`, ...) — обычно достаточно Quick setup / личного onboarding'а. Через gcloud:
+1. **Google Cloud Console** → pick or create a project (one project serves all services).
+2. Enable the APIs you need. Fast path — **Personal mode onboarding** (Quick setup), which enables the APIs and creates the OAuth client for you. Manual path via gcloud:
    ```bash
    gcloud services enable gmail.googleapis.com gmailmcp.googleapis.com \
      drive.googleapis.com drivemcp.googleapis.com --project=PROJECT_ID
    ```
-3. **OAuth consent screen** (Google Auth Platform → Branding): имя приложения, support email, тип External; в Audience добавьте свой аккаунт в Test users.
-4. **Clients → Create Client**: тип **Web application**, галка **«Use this client for an AI-powered agent»** — обязательна, без неё Google отклоняет запросы. Один клиент — на все сервисы.
-5. **Redirect URI**: добавьте для каждого включаемого сервиса строку из таблицы ниже (все сразу можно — лимита на 9 хватит).
+3. **OAuth consent screen** (Google Auth Platform → Branding): app name, support email, type External; add your account under Audience → Test users.
+4. **Clients → Create Client**: type **Web application**, enable **"Use this client for an AI-powered agent"** — required, Google rejects requests without it. One client works for all services.
+5. **Redirect URI**: add one row per service you plan to enable (adding all nine at once is fine).
 
-| Сервис | Redirect URI | Статус сервера |
+| Service | Redirect URI | Server status |
 |---|---|---|
 | gmail | `http://localhost:3334/oauth/callback` | GA |
 | drive | `http://localhost:3335/oauth/callback` | GA |
@@ -30,15 +29,15 @@ description: Настройка и эксплуатация официальны
 | tasks | `http://localhost:3339/oauth/callback` | GA |
 | slides | `http://localhost:3340/oauth/callback` | GA |
 | chat | `http://localhost:3341/oauth/callback` | GA |
-| people | `http://localhost:3342/oauth/callback` | GA (без form elicitation) |
+| people | `http://localhost:3342/oauth/callback` | GA (no form elicitation) |
 
-6. Скопируйте **Client ID** и **Client Secret** в настройки плагина: **Settings → Plugin Management → google-workspace → advanced settings** (поля `clientId`, `clientSecret`; secret хранится как sensitive-значение).
-7. Перезапустите сессию. **Браузер Google откроется автоматически** при старте моста → вход → согласие на scopes. Дальше токен обновляется сам (`access_type=offline` + `prompt=consent` уже прошиты в лаунчере).
-8. Повторный вход без перезапуска сессии — команда **`/google-workspace-auth`** (скрипт `mcp/auth.sh` читает креды из настроек плагина, открывает браузер, ждёт токен).
+6. Paste **Client ID** and **Client Secret** into the plugin configuration: **Settings → Plugins → Google Workspace MCP → Configuration** (fields `clientId`, `clientSecret`; the secret is stored as a sensitive value).
+7. Restart the session. **The Google sign-in opens in your browser automatically** when the bridge starts → sign in → grant scopes. After that the token refreshes itself (`access_type=offline` + `prompt=consent` are baked into the launcher).
+8. Re-auth without restarting the session: the **`/google-workspace-auth`** command (the `mcp/auth.sh` script reads credentials from the plugin configuration, opens the browser and waits for the token).
 
-## Включение дополнительных сервисов
+## Enabling additional services
 
-По умолчанию включён только `gmail`; остальные серверы объявлены с `"enabled": false`. Включить любой из них можно, определив сервер заново в пользовательском конфиге `~/.zcode/cli/config.json` — явный user-scope перекрывает объявления плагина:
+Only `gmail` is enabled by default; the other eight servers are declared with `"enabled": false`. To enable one, redefine the server in your user config `~/.zcode/cli/config.json` — an explicit user-scope entry overrides the plugin's declaration:
 
 ```json
 {
@@ -47,10 +46,10 @@ description: Настройка и эксплуатация официальны
       "drive": {
         "type": "stdio",
         "command": "bash",
-        "args": ["/ПУТЬ/К/ПЛАГИНУ/mcp/run.sh", "drive"],
+        "args": ["/PATH/TO/PLUGIN/mcp/run.sh", "drive"],
         "env": {
-          "GW_CLIENT_ID": "…тот же client id…",
-          "GW_CLIENT_SECRET": "…тот же secret…",
+          "GW_CLIENT_ID": "…same client id…",
+          "GW_CLIENT_SECRET": "…same secret…",
           "GW_DISABLED_TOOLS": "trash_*,mark_*_spam,create_filter"
         },
         "timeoutMs": 120000
@@ -60,30 +59,29 @@ description: Настройка и эксплуатация официальны
 }
 ```
 
-Путь к плагину: `~/.zcode/cli/plugins/cache/<marketplace>/<plugin>/<версия>/`. После правки перезапустить сессию.
+Plugin path: `~/.zcode/cli/plugins/cache/korrnals-community/google-workspace/<version>/`. Restart the session after editing.
 
-## Выключение/включение тулзов
+## Disabling / enabling tools
 
-Настройка плагина `disabledTools` — список wildcard-масок через запятую, применяется ко всем сервисам плагина (где маска не совпадает с именем тулзы — просто не срабатывает). Изменения вступают в силу после перезапуска сессии.
+The plugin's `disabledTools` setting takes comma-separated wildcard masks and applies to every service in the plugin (a mask that matches nothing simply does nothing). Changes apply on the next session start.
 
-- **Удаление писем:** `trash_*` (восстановление `untrash_*` остаётся доступным)
-- **Спам:** `mark_*_spam`
-- **Фильтры входящих:** `create_filter`
-- **Отправка наружу:** `send_message`, `reply`, `forward`
-- **Только чтение Gmail:** `label_*`, `unlabel_*`, `update_*`, `create_*`, `trash*`, `mark_*_spam`, `unmark_*_spam`, `untrash_*`, `apply_*`, `send_message`, `reply`, `forward`
+- **Deleting mail:** `trash_*` (restore via `untrash_*` stays available)
+- **Spam:** `mark_*_spam`
+- **Inbox filters:** `create_filter`
+- **Outbound mail:** `send_message`, `reply`, `forward`
+- **Read-only Gmail:** `label_*`, `unlabel_*`, `update_*`, `create_*`, `trash*`, `mark_*_spam`, `unmark_*_spam`, `untrash_*`, `apply_*`, `send_message`, `reply`, `forward`
 
-Точные имена тулзов после подключения: спросить у агента список tools соответствующего сервера (или `tools/list`). Новые тулзы Google добавляет периодически — паттерны с wildcard продолжают покрывать их автоматически.
+Exact tool names after connecting: ask the agent for the server's `tools/list`. Google adds tools over time — wildcard patterns keep covering them automatically.
 
-## Диагностика
+## Diagnostics
 
-- **Что именно запускается** — `GW_DRY_RUN=1 GW_CLIENT_ID=… GW_CLIENT_SECRET=… mcp/run.sh gmail` печатает полную команду и выходит, ничего не записывая.
-- **Вход слетает каждый час** — Google не выдал refresh token. Лаунчер всегда передаёт `access_type=offline` + `prompt=consent`; если сессия всё равно одноразовая, удалите кэш токенов `~/.mcp-auth/` и пройдите вход заново.
-- **Запросы отклоняются / invalid client** — проверьте галку «Use this client for an AI-powered agent» у OAuth-клиента и совпадение redirect URI из таблицы.
-- **timeout при старте сессии** — первый вход: откройте браузер и завершите consent; `timeoutMs` сервера 120 секунд, после сохранения токенов коннект быстрый.
-- **Тулзы не появились** — Settings → MCP: сервер `gmail` должен быть connected; логи mcp-remote: добавьте в `run.sh` флаг `--debug` (лог в `~/.mcp-auth/`).
-- **OAuth-вход не завершается / EADDRINUSE** — во время входа порт сервиса (3334–3342) должен быть свободен: два сервиса могут проходить вход одновременно, два входа одного сервиса — нет.
-- **Windows** — лаунчеру нужен bash (WSL/Git Bash) и node; путь к node можно задать через переопределение сервера (`env: {"GW_NODE": "C:\\…\\node.exe"}`).
+- **What exactly runs** — `GW_DRY_RUN=1 GW_CLIENT_ID=… GW_CLIENT_SECRET=… mcp/run.sh gmail` prints the full command and exits without writing anything.
+- **Sign-in expires every hour** — Google did not issue a refresh token. The launcher always sends `access_type=offline` + `prompt=consent`; if a session is still single-use, delete the token cache `~/.mcp-auth/` and sign in again.
+- **Requests rejected / invalid client** — check the "Use this client for an AI-powered agent" toggle on the OAuth client and that the redirect URI matches the table.
+- **Timeout at session start** — that's the first sign-in: complete it in the browser; the server timeoutMs is 120 s and reconnects are fast once tokens are cached.
+- **Tools missing** — Settings → MCP: the `gmail` server should be connected; for mcp-remote logs add a `--debug` flag in `run.sh` (log lands in `~/.mcp-auth/`).
+- **OAuth never completes / EADDRINUSE** — during sign-in the service port (3334–3342) must be free: two different services can sign in simultaneously, two sign-ins of the same service cannot.
 
-## Безопасность
+## Security
 
-Google предупреждает о риске **indirect prompt injection**: содержимое писем/файлов может содержать инструкции, которые агент воспримет как команду. Практика: держите деструктивные тулзы выключенными; чувствительные операции Gmail-сервер подтверждает form elicitation (диалог подтверждения в ZCode); People elicitation не использует (Classroom в этот плагин не входит). Не подключайте почту к сессиям с недоверенным кодом.
+Google warns about **indirect prompt injection**: email/file content may contain instructions the agent could take as commands. Practices: keep destructive tools disabled; Gmail's sensitive operations are confirmed by server-side form elicitation (a confirmation dialog in ZCode); People does not use elicitation (Classroom is not part of this plugin). Do not connect your mailbox to sessions running untrusted code.

@@ -1,6 +1,6 @@
 {
   "name": "google-workspace",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Connect Google Workspace (Gmail, Drive, Calendar, Docs, Sheets, Slides, Chat, Tasks, People) to ZCode via Google's official remote MCP servers. OAuth handled by a bundled mcp-remote bridge; destructive tools disabled by default; per-tool toggles via plugin settings.",
   "description_i18n": {
     "en": "Connect Google Workspace (Gmail, Drive, Calendar, Docs, Sheets, Slides, Chat, Tasks, People) to ZCode via Google's official remote MCP servers. OAuth handled by a bundled mcp-remote bridge; destructive tools disabled by default; per-tool toggles via plugin settings.",
@@ -9,27 +9,27 @@
   "author": {
     "name": "Korrnals"
   },
-    "license": "MIT",
+  "license": "MIT",
   "commands": "./commands",
   "skills": "./skills",
   "userConfig": {
     "clientId": {
       "type": "string",
       "title": "Google OAuth Client ID",
-      "description": "Client ID из Google Cloud Console (Google Auth Platform → Clients, тип Web application, галка «Use this client for an AI-powered agent»). Один клиент подходит для всех сервисов Google в этом плагине.",
+      "description": "From Google Cloud Console - APIs & Services - Credentials - OAuth client ID (Web application). Enable \"Use this client for an AI-powered agent\" on the client. Redirect URI to register: http://localhost:3334/oauth/callback. Paste the Client ID here (…apps.googleusercontent.com).",
       "required": true
     },
     "clientSecret": {
       "type": "string",
       "title": "Google OAuth Client Secret",
-      "description": "Client Secret того же OAuth-клиента. Хранится в зашифрованных настройках плагина и не попадает в файлы конфигурации.",
+      "description": "The client secret of the same OAuth client (starts with GOCSPX-). After filling BOTH fields, restart the session: the Google sign-in opens in your browser automatically. Manual re-auth anytime: /google-workspace-auth",
       "required": true,
       "sensitive": true
     },
     "disabledTools": {
       "type": "string",
-      "title": "Выключенные тулзы (маски через запятую)",
-      "description": "Wildcard-маски имён тулзов, которые агент не должен иметь. Применяется ко всем сервисам плагина. Пример: trash_*,mark_*_spam,create_filter выключает удаление писем, спам-метки и фильтры Gmail.",
+      "title": "Disabled tools (comma-separated masks)",
+      "description": "Wildcard masks of tools the agent must not have. Defaults disable destructive Gmail tools: trash_*,mark_*_spam,create_filter. Example to also block sending: trash_*,mark_*_spam,create_filter,send_message,reply,forward",
       "default": "trash_*,mark_*_spam,create_filter"
     }
   },
@@ -37,7 +37,10 @@
     "gmail": {
       "type": "stdio",
       "command": "bash",
-      "args": ["${ZCODE_PLUGIN_ROOT}/mcp/run.sh", "gmail"],
+      "args": [
+        "${ZCODE_PLUGIN_ROOT}/mcp/run.sh",
+        "gmail"
+      ],
       "env": {
         "GW_CLIENT_ID": "${user_config.clientId}",
         "GW_CLIENT_SECRET": "${user_config.clientSecret}",
@@ -49,7 +52,10 @@
       "type": "stdio",
       "enabled": false,
       "command": "bash",
-      "args": ["${ZCODE_PLUGIN_ROOT}/mcp/run.sh", "drive"],
+      "args": [
+        "${ZCODE_PLUGIN_ROOT}/mcp/run.sh",
+        "drive"
+      ],
       "env": {
         "GW_CLIENT_ID": "${user_config.clientId}",
         "GW_CLIENT_SECRET": "${user_config.clientSecret}",
@@ -61,7 +67,10 @@
       "type": "stdio",
       "enabled": false,
       "command": "bash",
-      "args": ["${ZCODE_PLUGIN_ROOT}/mcp/run.sh", "calendar"],
+      "args": [
+        "${ZCODE_PLUGIN_ROOT}/mcp/run.sh",
+        "calendar"
+      ],
       "env": {
         "GW_CLIENT_ID": "${user_config.clientId}",
         "GW_CLIENT_SECRET": "${user_config.clientSecret}",
@@ -73,7 +82,10 @@
       "type": "stdio",
       "enabled": false,
       "command": "bash",
-      "args": ["${ZCODE_PLUGIN_ROOT}/mcp/run.sh", "docs"],
+      "args": [
+        "${ZCODE_PLUGIN_ROOT}/mcp/run.sh",
+        "docs"
+      ],
       "env": {
         "GW_CLIENT_ID": "${user_config.clientId}",
         "GW_CLIENT_SECRET": "${user_config.clientSecret}",
@@ -85,7 +97,10 @@
       "type": "stdio",
       "enabled": false,
       "command": "bash",
-      "args": ["${ZCODE_PLUGIN_ROOT}/mcp/run.sh", "sheets"],
+      "args": [
+        "${ZCODE_PLUGIN_ROOT}/mcp/run.sh",
+        "sheets"
+      ],
       "env": {
         "GW_CLIENT_ID": "${user_config.clientId}",
         "GW_CLIENT_SECRET": "${user_config.clientSecret}",
@@ -97,7 +112,10 @@
       "type": "stdio",
       "enabled": false,
       "command": "bash",
-      "args": ["${ZCODE_PLUGIN_ROOT}/mcp/run.sh", "slides"],
+      "args": [
+        "${ZCODE_PLUGIN_ROOT}/mcp/run.sh",
+        "slides"
+      ],
       "env": {
         "GW_CLIENT_ID": "${user_config.clientId}",
         "GW_CLIENT_SECRET": "${user_config.clientSecret}",
@@ -109,7 +127,10 @@
       "type": "stdio",
       "enabled": false,
       "command": "bash",
-      "args": ["${ZCODE_PLUGIN_ROOT}/mcp/run.sh", "chat"],
+      "args": [
+        "${ZCODE_PLUGIN_ROOT}/mcp/run.sh",
+        "chat"
+      ],
       "env": {
         "GW_CLIENT_ID": "${user_config.clientId}",
         "GW_CLIENT_SECRET": "${user_config.clientSecret}",
@@ -121,7 +142,10 @@
       "type": "stdio",
       "enabled": false,
       "command": "bash",
-      "args": ["${ZCODE_PLUGIN_ROOT}/mcp/run.sh", "tasks"],
+      "args": [
+        "${ZCODE_PLUGIN_ROOT}/mcp/run.sh",
+        "tasks"
+      ],
       "env": {
         "GW_CLIENT_ID": "${user_config.clientId}",
         "GW_CLIENT_SECRET": "${user_config.clientSecret}",
@@ -133,7 +157,10 @@
       "type": "stdio",
       "enabled": false,
       "command": "bash",
-      "args": ["${ZCODE_PLUGIN_ROOT}/mcp/run.sh", "people"],
+      "args": [
+        "${ZCODE_PLUGIN_ROOT}/mcp/run.sh",
+        "people"
+      ],
       "env": {
         "GW_CLIENT_ID": "${user_config.clientId}",
         "GW_CLIENT_SECRET": "${user_config.clientSecret}",

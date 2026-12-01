@@ -1,41 +1,41 @@
 ---
 name: vesma
-description: Подключение и использование сервера памяти Vesma в ZCode через плагин vesma: настройка URL/токена, проверка соединения, обзор возможностей (долгосрочная память, чекпоинты сессий, поиск по знаниям, граф проекта). Используется при первой настройке плагина, при смене сервера/токена, и когда нужно понять, какие инструменты vesma_* доступны агенту.
+description: Connect and operate a Vesma memory server in ZCode through the vesma plugin - URL/token configuration, connection check, and an overview of what the tools provide (long-term memory, session checkpoints, knowledge search, project graph). Use on first plugin setup, when changing the server or token, or when you need to know which vesma_* tools the agent has.
 ---
 
-# Vesma — память для агентов
+# Vesma - memory for agents
 
-Vesma — самостоятельно развёртываемый сервер агентной памяти: долгосрочная память с семантическим поиском, чекпоинты контекста сессий, knowledge pipeline (raw → processing → published), граф кода проекта, awareness между параллельными сессиями и сжатие контекста без потерь (CCR).
+Vesma is a self-hosted agent memory server: long-term memory with semantic search, session context checkpoints, a knowledge pipeline (raw, processing, published), a project code graph, awareness across parallel sessions, and lossless context compression (CCR).
 
-Плагин `vesma-connector` подключает ваш экземпляр Vesma к ZCode по HTTP (Streamable MCP).
+The `vesma` plugin connects your Vesma instance to ZCode over HTTP (Streamable MCP).
 
-## Настройка
+## Setup
 
-1. **Settings → Plugin Management → vesma-connector → advanced settings**:
-   - `vesmaUrl` — MCP-эндпоинт сервера, по умолчанию `http://127.0.0.1:8789/mcp/`;
-   - `vesmaToken` — Bearer-токен (sensitive), если сервер работает с аутентификацией.
-2. Перезапустите сессию. В Settings → MCP сервер `vesma` должен стать `connected`.
-3. Проверка: попросите агента вызвать `vesma_stats` — вернёт здоровье и счётчики памяти.
+1. **Settings - Plugins - vesma - Configuration**:
+   - `vesmaUrl` - the server MCP endpoint, default `http://127.0.0.1:8789/mcp/`;
+   - `vesmaToken` - Bearer token (sensitive) if the server requires authentication.
+2. Restart the session. In Settings - MCP the `vesma` server should show `connected`.
+3. Verify: ask the agent to call `vesma_stats` - it returns server health and memory counters.
 
-## Что даёт агенту
+## What the agent gets
 
-- **Долгосрочная память**: `vesma_add` / `vesma_search` / `vesma_list_recent` — записи с тегами (`project:`, `agent:`, `vesma:`), гибридный поиск (FTS5 + векторы, RRF).
-- **Контекст сессий**: `vesma_save_context` / `vesma_recall_context` — чекпоинты целей/прогресса/решений; вызывается в начале сессии и после значимых шагов.
+- **Long-term memory**: `vesma_add` / `vesma_search` / `vesma_list_recent` - tagged records (`project:`, `agent:`, `vesma:`), hybrid search (FTS5 + vectors, RRF).
+- **Session context**: `vesma_save_context` / `vesma_recall_context` - checkpoints of goals, progress, decisions; recall at session start and after significant steps.
 - **Knowledge pipeline**: `vesma_ingest_url` / `vesma_ingest_document`, `vesma_reprocess`, `vesma_export` / `vesma_import`.
-- **Граф проекта**: `vesma_register_project`, `vesma_index_project`, `vesma_search_graph`, `vesma_trace_path`, `vesma_get_code_snippet` — символы, связи, построчное чтение с проверкой свежести.
-- **Сжатие контекста (CCR)**: `vesma_compress` / `vesma_retrieve` — большие выгрузки сжимаются в маркеры с полным восстановлением оригинала.
-- **Awareness**: `vesma_ambient_brief`, `vesma_awareness` — картина того, что делают параллельные сессии того же проекта.
-- **Знания-автоматизации**: `vesma_workflow` (статусы задач-памяток), `vesma_tags` (массовые операции с тегами).
+- **Project graph**: `vesma_register_project`, `vesma_index_project`, `vesma_search_graph`, `vesma_trace_path`, `vesma_get_code_snippet` - symbols, relations, freshness-checked line reads.
+- **Context compression (CCR)**: `vesma_compress` / `vesma_retrieve` - huge outputs become markers with full recovery.
+- **Awareness**: `vesma_ambient_brief`, `vesma_awareness` - what parallel sessions of the same project are doing.
+- **Automation knowledge**: `vesma_workflow` (memo-task statuses), `vesma_tags` (bulk tag operations).
 
-Точные сигнатуры агент видит в сессии сам; `vesma_stats` — здоровье сервера и счётчики памяти.
+Exact signatures are visible to the agent at call time; `vesma_stats` gives server health and memory counters.
 
-## Самостоятельное развёртывание
+## Self-hosting
 
-Сервер Vesma распространяется отдельно от этого коннектора — этот плагин только подключает уже работающий экземпляр. Развертывание, модель угроз и настройка аутентификации — документация вашего экземпляра Vesma.
+The Vesma server is distributed separately from this connector - the plugin only connects to a running instance. Deployment, threat model and authentication setup are covered by your Vesma instance documentation (project homepage: https://github.com/vesmaro/vesma).
 
-## Особенности эксплуатации
+## Operations
 
-- **Ротация токена**: если ваш экземпляр вращает токены по расписанию (как инсталляция по умолчанию — 2 раза в сутки), обновлённое значение нужно внести в настройки плагина заново **и перезапустить сессию** (заголовок Authorization фиксируется при старте); либо держать постоянный токен для агента на стороне сервера.
-- **Несколько проектов**: Vesma скоупится по слагам проектов — передавайте `project:` при каждом вызове, память разных проектов не смешивается.
-- **Секреты**: `vesmaToken` хранится как sensitive-значение настроек плагина и не попадает в конфиг-файлы и логи. Не вставляйте токен в URL — только в поле токена.
-- **Локальный и удалённый сервер**: эндпоинт может быть как `127.0.0.1` (тот же хост), так и удалённым — используйте HTTPS для внешних адресов.
+- **Token rotation**: if your instance rotates tokens on a schedule (the default installation does so twice a day), paste the fresh value into the plugin settings **and restart the session** (the Authorization header is fixed at session start); or keep a dedicated long-lived agent token on the server.
+- **Multiple projects**: Vesma is scoped by project slugs - pass `project:` on every call so different projects never mix.
+- **Secrets**: `vesmaToken` is stored as a sensitive plugin setting and never reaches config files or logs. Never put the token in the URL - only in the token field.
+- **Local vs remote server**: the endpoint may be `127.0.0.1` (same host) or remote - use HTTPS for anything off-host.

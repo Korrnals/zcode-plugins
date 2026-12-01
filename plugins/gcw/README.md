@@ -1,34 +1,34 @@
 # GCW IT-Team
 
-**Полная IT-команда внутри ZCode.** Один плагин — 46 субагентов-специалистов из 21 департамента, 124 скилла рабочих процессов и 9 слэш-команд.
+**A full IT-team inside ZCode.** One plugin: 46 subagent specialists across 21 departments, 124 workflow skills and 9 slash commands.
 
-## Что вы получаете
+## What you get
 
-| Департамент | Специалисты (примеры) |
+| Department | Specialists (examples) |
 |---|---|
-| Инженерия | Tech Lead, Senior System Engineer, Senior DBA, Task Manager |
-| Фронтенд | Senior Frontend Developer (+ дизайн-направление) |
-| QA и безопасность | Senior QA Engineer, Senior Security Engineer |
-| Продукт | Product Manager, Product Architect, Analytics |
-| Дизайн | Design Lead, UI/UX Designer, 3D Artist/Animator |
-| Исследования | Researcher (+ fact-checker, web-scout) |
-| Эксплуатация | SRE/DevOps, Troubleshooter, Session Operator |
+| Engineering | Tech Lead, Senior System Engineer, Senior DBA, Task Manager |
+| Frontend | Senior Frontend Developer (+ design direction) |
+| QA & Security | Senior QA Engineer, Senior Security Engineer |
+| Product | Product Manager, Product Architect, Analytics |
+| Design | Design Lead, UI/UX Designer, 3D Artist/Animator |
+| Research | Researcher (+ fact-checker, web-scout) |
+| Operations | SRE/DevOps, Troubleshooter, Session Operator |
 | ML | ML Engineer, Dataset Engineer, Neural Architect |
 
-## Быстрый старт
+## Quick start
 
-- `/gcw-tasks` — канбан текущего проекта
-- `/gcw-review` — ревью кода командой
-- `/gcw-research <вопрос>` — исследование с декомпозицией
-- `/gcw-session-start` — старт сессии с bootstrap'ом контекста
-- Остальные команды: `/gcw-docs`, `/gcw-execute`, `/gcw-checkpoint`, `/gcw-handoff`, `/gcw-troubleshoot`
+- `/gcw-tasks` - kanban board of the current project
+- `/gcw-review` - team code review of the current diff
+- `/gcw-research <question>` - decomposed research with synthesis
+- `/gcw-session-start` - session bootstrap with context recovery
+- Others: `/gcw-docs`, `/gcw-execute`, `/gcw-checkpoint`, `/gcw-handoff`, `/gcw-troubleshoot`
 
-Диспетчер команды — `GCW: Chief of Staff`: опишите задачу обычным текстом, он направит нужному senior'у.
+The team dispatcher is **GCW: Chief of Staff** - describe a task in plain language and it routes to the right senior.
 
-## Обновление
+## Updating
 
-Плагин собирается интегратором из канонического репозитория GCW: `tools/build.sh` → bump версии → релиз маркета. В ZCode: Plugin Management → Refresh / Update.
+The plugin is built by the marketplace integrator (`tools/build.sh`) from the canonical GCW repository. In ZCode: Plugin Management → Refresh / Update.
 
-## Лицензия
+## License
 
-MIT (входит в комплект, `LICENSE`).
+MIT (included as `LICENSE`).

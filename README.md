@@ -24,7 +24,7 @@
 
 Официальные remote MCP-серверы Google: **Gmail** (включён), Drive, Calendar, Docs, Sheets, Slides, Chat, Tasks, People (объявлены, включаются переопределением в `~/.zcode/cli/config.json`).
 
-- OAuth и авто-refresh токенов — встроенный мост `mcp-remote` (вендоренный; node ищется автоматически, см. «Требования»).
+- OAuth and automatic token refresh via the bundled `mcp-remote` bridge (vendored; node is located automatically, see Requirements).
 - Деструктивные тулзы выключены по умолчанию (`trash_*, mark_*_spam, create_filter`); любой набор тулзов настраивается масками в настройках плагина.
 - Нужен OAuth-клиент Google с галкой «Use this client for an AI-powered agent» и redirect URI для каждого сервиса — полная инструкция в скилле `google-workspace-setup` после установки.
 

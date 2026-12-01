@@ -18,7 +18,12 @@ done
 read -r CID CSEC < <("$NODE" -e "
 const c=JSON.parse(require('fs').readFileSync('$CONFIG','utf8'));
 const o=(c.plugins.options||{})['google-workspace@korrnals-community']||{};
-console.log((o.clientId||'-')+' '+(o.clientSecret||'-'));
+let secret=o.clientSecret;
+if(!secret){ try{
+  const sp=JSON.parse(fs.readFileSync(process.env.HOME+'/.zcode/cli/plugin-secrets.json','utf8'));
+  secret=((sp.user||{})['google-workspace@korrnals-community']||{}).clientSecret;
+}catch{} }
+console.log((o.clientId||'-')+' '+(secret||'-'));
 " 2>/dev/null) || true
 if [ "${CID:-}" = "-" ] || [ -z "${CID:-}" ] || [ "$CID" = "-" ]; then
   cat >&2 <<'EOF'

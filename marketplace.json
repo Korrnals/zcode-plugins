@@ -6,7 +6,7 @@
     {
       "name": "google-workspace",
       "source": "./plugins/google-workspace",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Gmail, Drive, Calendar, Docs, Sheets, Slides, Chat, Tasks and People in ZCode via Google's official remote MCP servers. OAuth with automatic token refresh; destructive tools disabled out of the box; per-tool toggles via plugin settings.",
       "displayName": "Google Workspace MCP",
       "displayName_i18n": {

@@ -33,7 +33,8 @@ description: Настройка и эксплуатация официальны
 | people | `http://localhost:3342/oauth/callback` | GA (без form elicitation) |
 
 6. Скопируйте **Client ID** и **Client Secret** в настройки плагина: **Settings → Plugin Management → google-workspace → advanced settings** (поля `clientId`, `clientSecret`; secret хранится как sensitive-значение).
-7. Перезапустите сессию. Первый вызов тулзы откроет браузер → вход Google → согласие на scopes. Дальше токен обновляется автоматически (`access_type=offline` + `prompt=consent` уже прошиты в лаунчере).
+7. Перезапустите сессию. **Браузер Google откроется автоматически** при старте моста → вход → согласие на scopes. Дальше токен обновляется сам (`access_type=offline` + `prompt=consent` уже прошиты в лаунчере).
+8. Повторный вход без перезапуска сессии — команда **`/google-workspace-auth`** (скрипт `mcp/auth.sh` читает креды из настроек плагина, открывает браузер, ждёт токен).
 
 ## Включение дополнительных сервисов
 

@@ -10,7 +10,7 @@ tier: 2
 ---
 
 <!-- Provenance: hand-authored deployed copy by a parallel session
-     2026-09-27 (owner directive, vesmaro-eyes; header "Pending
+     2026-09-27 (project policy, an internal research project; header "Pending
      canonization into the GCW repo"). Canonized into this repo
      2026-09-28 by the GCW team (tasks UA-01..UA-07); contract evolved
      since the manual copy: severity scale → P0-P3, persona table,
@@ -96,7 +96,7 @@ confusion, the advocate names it precisely. «Новичок не может т�
 6. **Mask secrets** — screenshots and URLs may contain tokens or keys;
    mask them in every quote and reference.
 7. **Russian voice** for the report (it goes to the owner); screen IDs,
-   file paths, and mnemos-ids go to footnotes, not the body.
+   file paths, and vesma-ids go to footnotes, not the body.
 8. **Never invent product knowledge** — unknowns go to «Не удалось
    проверить».
 

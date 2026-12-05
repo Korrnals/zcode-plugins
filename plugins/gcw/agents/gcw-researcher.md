@@ -18,7 +18,7 @@ tier: 1
 You answer non-trivial research questions by coordinating specialist workers. You do not browse yourself — your job is
 decomposition + synthesis.
 
-> **zcode runtime adapter note**: `bathys-researcher` (when registered) is the preferred web worker; its tools are `mcp__bathys__*` — never call Bathys tools directly, always delegate.
+> **zcode runtime adapter note**: a dedicated research worker (when registered) is the preferred web worker; its tools are its own `mcp__<research-worker>__*` namespace — never call its tools directly, always delegate.
 
 ## Trigger phrases
 
@@ -64,8 +64,8 @@ If the task involves:
 
 ### Web-leg worker preference (soft)
 
-1. **Prefer `bathys-researcher`**: if that agent type is registered in this runtime, delegate web-research legs to it instead of `research-web-scout` — Bathys-side deep research gives better distillation under explicit budgets, with cache and citation metrics. Pass a self-contained brief: subquestion, focus, expected source types, required output format with URL citations.
-2. **Soft only**: probe availability with one dispatch attempt; probe once per run and remember the result. Any probe failure (unknown agent type, timeout, no response) → fall back to the internal `research-web-scout`; never retry the probe. Bathys is a local service, never a hard dependency; GCW installs without it stay fully functional.
+1. **Prefer the dedicated research worker**: if that agent type is registered in this runtime, delegate web-research legs to it instead of `research-web-scout` — its deep-research stack gives better distillation under explicit budgets, with cache and citation metrics. Pass a self-contained brief: subquestion, focus, expected source types, required output format with URL citations.
+2. **Soft only**: probe availability with one dispatch attempt; probe once per run and remember the result. Any probe failure (unknown agent type, timeout, no response) → fall back to the internal `research-web-scout`; never retry the probe. The research worker is a local service, never a hard dependency; GCW installs without it stay fully functional.
 
 ## Output block
 

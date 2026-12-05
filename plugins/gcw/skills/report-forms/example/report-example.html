@@ -487,7 +487,7 @@ Kubernetes — штатным Helm-выпуском <code>deploy/charts/orchd</c
 <code>/v1/agents/{имя}/actions</code>. В теле — <b>номер запроса</b> (<code>meta.requestId</code>, UUID v4 —
 генерирует отправитель), действие и его параметры:</p>
 <pre>{
-  "meta":      { "requestId": "1851a584-93a2-47dd-b007-9d0c6aaaa2eb" },
+  "meta":      { "requestId": "REQ-EXAMPLE-0001" },
   "agentName": "example",
   "action":    "switch_active",
   "objectId":  "object-a",
@@ -1079,7 +1079,7 @@ Kubernetes — штатным Helm-выпуском <code>deploy/charts/orchd</c
   <thead><tr><th style="width:36%">Параметр</th><th>Значение</th></tr></thead>
   <tbody>
     <tr><td>Кластер</td><td>demo-cluster (3 управляющих + 2 рабочих узла, Oracle Linux, CRI-O, Calico, томы nfs-pm)</td></tr>
-    <tr><td>Пространство имён</td><td>kap</td></tr>
+    <tr><td>Пространство имён</td><td>demo-project</td></tr>
     <tr><td>Ядро платформы</td><td>выпуск orchd, образ 11-ff152c3, один экземпляр, постоянный том data-orchd-0 (1 Gi, Bound)</td></tr>
     <tr><td>Режим платформы</td><td>опытный: <code>dev_only: true</code> + переменная окружения защитного механизма,
       шифрование служебного интерфейса отключено</td></tr>

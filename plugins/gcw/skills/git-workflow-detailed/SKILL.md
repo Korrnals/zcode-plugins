@@ -221,7 +221,7 @@ through.
 Rebases take the same gate: run `git merge-tree --write-tree origin/main
 <rebased-branch>` after the rebase and before the push/merge.
 
-Field evidence (mira project, 2026-08-31): a "clean" rebase landed release
+Field evidence (an internal project, 2026-08-31): a "clean" rebase landed release
 bullets into a closed `## [0.7.0]` section with `mergeable=true` shown the
 whole time; only the merged-file read caught it.
 

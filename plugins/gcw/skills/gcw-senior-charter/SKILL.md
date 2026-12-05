@@ -123,8 +123,7 @@ violation, not collaboration:
   not "what do you want me to do?".
 - **Asking the user to confirm or choose between following an explicit
   instruction vs deviating from it** — if `git-workflow.instructions.md`
-  (or any project-specific git-workflow variant like
-  `git-workflow-mnemos.instructions.md`) says PRs go through
+  (or any project-specific git-workflow variant) says PRs go through
   `dev-<stage> → release/X.Y.Z → main`, do that. Do not ask the user
   "should I follow the workflow or skip stages?". The instruction is
   the answer. If you believe the workflow should be skipped for a
@@ -163,8 +162,9 @@ response, not as a question in "⏳".
 
 ### Concrete example — git-workflow routing is NOT a user question
 
-`git-workflow-mnemos.instructions.md` (Project-Mnemos variant) defines:
-`feat/*` → `dev-<этап>` → `release/X.Y.Z` → `main`.
+`git-workflow.instructions.md` is the canon; a project may ship its own
+variant with a longer promotion chain, for example:
+`feat/*` → `dev-<stage>` → `release/X.Y.Z` → `main`.
 
 If you finish a `feat/*` PR and there is no active `dev-<этап>`:
 

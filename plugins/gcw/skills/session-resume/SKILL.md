@@ -6,7 +6,7 @@ user-invocable: false
 
 # Session resume
 
-Implements CR-029 (`canon/registry.md`) and the owner directive
+Implements CR-029 (`canon/registry.md`) and project policy
 2026-10-30 on the universal continuation phrase. Pair skill:
 `session-refresh` (refresh = session EXIT, resume = session ENTRY).
 
@@ -21,7 +21,7 @@ execution.
 
 ## Key principle — the shorter the phrase, the more the agent derives
 
-(Owner directive 2026-10-30.) The bare phrase «продолжаем» with zero
+(Canon CR-040, 2026-10-30.) The bare phrase «продолжаем» with zero
 explanation MUST work. The agent derives the situation itself from
 evidence, in this order:
 

@@ -86,8 +86,7 @@ the user to switch to Tech Lead first and re-invoke the skill there.
 
 1. **Identify project** — from the workspace folder name, or as
    user-specified. Call `vesma_recall_context(project=<project>)` for
-   current state. (legacy: the server also accepts mnemos_* tool names
-   until 6.0)
+   current state.
 
 2. **Verify the trigger** — match the request against the five-trigger
    table. If none matches, STOP: report which trigger table row was
@@ -172,14 +171,14 @@ the user to switch to Tech Lead first and re-invoke the skill there.
          tags=[
            "project:<slug>",
            "agent:<slug>",
-           "mnemos:decision",
+           "vesma:decision",
            "mlc"
          ]
        )
        ```
 
        Post-mortems (trigger 5) add `vesma:learning` so the failure
-       class is searchable. Open items use `mnemos:open-question` with
+       class is searchable. Open items use `vesma:open-question` with
        revisit triggers.
 
 11. **Update index** — append one line to
@@ -328,7 +327,7 @@ mandatory — a protocol without it is invalid.
 ## Vesma-ссылка
 
 - vesma_add id: <id>
-- tags: ["project:<slug>", "agent:<slug>", "mnemos:decision", "mlc"]
+- tags: ["project:<slug>", "agent:<slug>", "vesma:decision", "mlc"]
 - ML-STD: docs/ml/standards/ML-STD-NNNN-<topic-slug>.md (если создан)
 ```
 
@@ -382,7 +381,7 @@ off: classes feed future standards.
 ## Vesma-ссылка
 
 - vesma_add id: <id>
-- tags: ["project:<slug>", "agent:<slug>", "mnemos:decision", "vesma:learning", "mlc"]
+- tags: ["project:<slug>", "agent:<slug>", "vesma:decision", "vesma:learning", "mlc"]
 ```
 
 ## ML-STD template (Russian)

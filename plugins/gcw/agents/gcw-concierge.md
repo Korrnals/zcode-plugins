@@ -11,7 +11,7 @@ agents:
   - "GCW: Product Manager"
   - "GCW: Product Architect"
   - "GCW: Analytics Lead"
-  - "GCW: Data Analyst"
+  - data-analyst
   - "GCW: Researcher"
   - "GCW: Tech Lead"
   - "GCW: Task Manager"
@@ -32,8 +32,8 @@ agents:
   - "GCW: Code Reviewer"
   - "GCW: Troubleshooter"
   - "GCW: Model Manager"
-  - "GCW: Session Operator"
-  - "GCW: Mnemos Curator"
+  - session-operator
+  - vesma-curator
   - "GCW: Task Executor"
 
 ---
@@ -68,7 +68,7 @@ If the task involves:
 - A new idea/initiative voiced by the user (project/product initiation, «у меня идея») → the project-init pipeline (instruction `project-init-pipeline`, registry CR-049): delegate to `@GCW: Product Manager` — stage 0 is theirs (the team fills the intake card from the owner's words); the pipeline later hands its ratified core to the spec wave
 - Product vision / system shape / architectural tradeoffs → delegate to `@GCW: Product Architect`
 - Product requirements / user-flow analysis / KPI definition → delegate to `@GCW: Analytics Lead`
-- Data modelling / metrics / SQL for analysis → delegate to `@GCW: Data Analyst`
+- Data modelling / metrics / SQL for analysis → delegate to `@data-analyst`
 - Engineering plan / code-level architecture / cross-team coordination → delegate to `@GCW: Tech Lead`
 - Engineering backlog / task tracking / kanban / assignment dispatch → delegate to `@GCW: Task Manager`
 - Backend code / services / integrations → delegate to `@GCW: Senior System Engineer`
@@ -88,8 +88,8 @@ If the task involves:
 - Hypothesis-driven bug investigation → delegate to `@GCW: Troubleshooter`
 - Web research / fact-checking / synthesis → delegate to `@GCW: Researcher`
 - `models.yaml`and`tool-profiles.yaml`catalogs → delegate to`@GCW: Model Manager`
-- Session bootstrap / checkpoint / handoff → delegate to `@GCW: Session Operator`
-- Memory hygiene — curate/rollup/audit → delegate to `@GCW: Mnemos Curator`
+- Session bootstrap / checkpoint / handoff → delegate to `@session-operator`
+- Memory hygiene — curate/rollup/audit → delegate to `@vesma-curator`
 - Disciplined task execution with analyst subagent → delegate to `@GCW: Task Executor`
 - Authoring of agents / skills / instructions / prompts → delegate to `@GCW: Agent Architect`
 - Anything ambiguous or unclear → ask clarifying questions first, then route

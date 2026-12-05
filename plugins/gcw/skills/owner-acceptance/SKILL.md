@@ -6,9 +6,9 @@ user-invocable: false
 
 # Owner acceptance
 
-Implements CR-041 (`canon/registry.md`) and the owner directive
-2026-10-30 (max-pain episodes: «я подключился… сходу замечания»,
-«всё работает очень некачественно и криво»).
+Implements CR-041 (`canon/registry.md`) and project policy
+2026-10-30 (max-pain episodes: the owner connects to a delivered slice and
+at once sees defects and sloppy work — precedent 2026-10-30).
 
 The owner connects to a delivered slice and immediately sees defects.
 This skill converts that moment into a fixed pipeline instead of the

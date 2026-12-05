@@ -44,7 +44,7 @@ reads as trust-first whatever the mood board says.
 If the brief is ambiguous about **feel and direction**, commit to a
 reading. A whole brief that is vague (no references, no palette
 expectation, no «done» criterion) goes through the `design-interview`
-intake batch first — owner directive 2026-09-30 supersedes the former
+intake batch first — project policy, 2026-09-30, supersedes the former
 one-question cap for design intake; the batch, not a single probe,
 feeds this reading. Never a question dump, never choosing blind.
 

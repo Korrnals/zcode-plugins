@@ -185,7 +185,7 @@ never echo the token) and rewrite the git history of repo X.
 
 ### SOPS decrypted output
 
-**❌ Wrong (`mnemos:bug-pattern` `55d69a99` — `sed` regex misses keys with digits):**
+**❌ Wrong (`vesma:bug-pattern` `55d69a99` — `sed` regex misses keys with digits):**
 
 ```bash
 sops -d secrets.yaml | sed -E 's/^(vault_[a-z_]+):.*/\1: <REDACTED>/'
@@ -209,12 +209,12 @@ sops -d secrets.yaml | grep -E '^(vault_awg_private_key_de|vault_awg_psk_nl|vaul
 
 ## Evidence — incidents that produced the instruction
 
-| Date | Incident | Command | Tokens leaked | mnemos id |
+| Date | Incident | Command | Tokens leaked | vesma id |
 | --- | --- | --- | --- | --- |
 | 2026-07-21 | `gh auth status` via subagent (no mask clause in delegation) | `gh auth status` | GitHub PAT | `a454a1bf` |
 | 2026-07-21 | `cat ~/.bashrc \| grep GITHUB` (grep does not redact) | `cat ~/.bashrc \| grep GITHUB` | GitHub PAT | `f2fbb550` |
 | 2026-07-30 | `pgrep -af "yandex-browser"` (distrobox `--env` injection) | `pgrep -af` | 15 tokens (GITLAB_ACCESS_TOKEN, GH_TOKEN, GH_CLASSIC_TOKEN, VAULT_TOKEN, TELEGRAM_BOT_TOKEN, TAVILY_API_KEY, HF_TOKEN, OLLAMA_API_KEY, GROQ_API_KEY, BB_TOKEN, CONSUL_HTTP_TOKEN, JIRA_PAT, TESTRAIL_API_KEY, NEXUS_CRED, GPG_PASSPHRASE) | `a38ce252` |
-| 2026-08-03 | `pgrep -af "yandex-browser"` **REPEAT** — rule existed in mnemos 3 days, agent skipped G4 | `pgrep -af` | ~20 tokens (same set + more) | `2badd0b4` |
+| 2026-08-03 | `pgrep -af "yandex-browser"` **REPEAT** — rule existed in vesma 3 days, agent skipped G4 | `pgrep -af` | ~20 tokens (same set + more) | `2badd0b4` |
 
 The 2026-08-03 repeat is the immediate trigger for the instruction file.
 A rule that lives only in vesma (deliberate recall) does not fire when

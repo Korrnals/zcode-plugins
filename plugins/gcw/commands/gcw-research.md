@@ -1,3 +1,8 @@
+---
+description: "Run a focused research workflow on a topic and return evidence-backed findings with assumptions and confidence."
+argument-hint: "[topic or question to research]"
+---
+
 # /gcw-research
 
 Run a focused research workflow on the given topic.

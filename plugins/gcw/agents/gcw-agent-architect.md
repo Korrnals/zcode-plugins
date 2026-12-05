@@ -131,14 +131,14 @@ Required input from user (ask if missing):
 
 Output:
 
-- `plugins//agents/.agent.md` with valid frontmatter
+- `plugins/<plugin>/agents/<stem>.agent.md` with valid frontmatter
 
   (`name`,`description`,`argument-hint`,`model*tier`,`tool*profile`,
   `user-invocable`, optionally`agents:`+`tools:`), and a body using
   the canonical sections (Operating contract, Modes, Routing, Hard rules,
   When NOT to invoke).
 
-- Updates to `plugins//plugin.json` (skills + agents arrays).
+- Updates to `plugins/<plugin>/plugin.json` (skills + agents arrays).
 - Update to `.github/skills/gcw-team-directory/SKILL.md`.
 - If a new plugin: full plugin folder scaffolded (README.md, agents/,
 

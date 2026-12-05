@@ -1,10 +1,10 @@
 {
   "name": "gcw",
-  "version": "0.2.2",
-  "description": "GCW — General Coding Workflow: full IT-team of ZCode subagents (46 specialists across 21 departments), 124 workflow skills and 9 slash commands. Built from the canonical GCW repository by tools/build.sh.",
+  "version": "0.3.0",
+  "description": "GCW — General Coding Workflow: full IT-team of ZCode subagents (46 specialists across 21 departments), 123 workflow skills and 9 slash commands. Built from the canonical GCW repository by tools/build.sh.",
   "description_i18n": {
-    "en": "GCW — General Coding Workflow: full IT-team of ZCode subagents (46 specialists across 21 departments), 124 workflow skills and 9 slash commands. Built from the canonical GCW repository by tools/build.sh.",
-    "ru-RU": "GCW — General Coding Workflow: полноценная IT-команда субагентов ZCode (46 специалистов, 21 департамент), 124 скилла рабочих процессов и 9 слэш-команд. Собирается из канонического репозитория GCW интегратором tools/build.sh."
+    "en": "GCW — General Coding Workflow: full IT-team of ZCode subagents (46 specialists across 21 departments), 123 workflow skills and 9 slash commands. Built from the canonical GCW repository by tools/build.sh.",
+    "ru-RU": "GCW — General Coding Workflow: полноценная IT-команда субагентов ZCode (46 специалистов, 21 департамент), 123 скилла рабочих процессов и 9 слэш-команд. Собирается из канонического репозитория GCW интегратором tools/build.sh."
   },
   "author": {
     "name": "Korrnals"

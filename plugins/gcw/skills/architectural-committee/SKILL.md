@@ -15,7 +15,7 @@ before a proposal becomes binding.
 
 The always-loaded instruction `architectural-committee.instructions.md`
 defines the committee, participants, process, principles, artefacts, and
-mnemos tagging. This skill is the **invocation trigger** — it handles
+vesma tagging. This skill is the **invocation trigger** — it handles
 project detection, participant convening with position-first prompts,
 the challenge phase, and four-artefact recording (protocol + contract +
 ADR via Tech Writer + vesma).
@@ -67,7 +67,7 @@ Chief of Staff first and re-invoke the skill there.
 
 1. **Identify project** — from the workspace folder name, or as
    user-specified. Call `vesma_recall_context(project=<project>)` to
-   get current state. (legacy: the server also accepts mnemos_* tool names until 6.0)
+   get current state.
 
 2. **Check for prior decisions** — search memory before re-deciding a
    settled question:
@@ -168,7 +168,7 @@ Chief of Staff first and re-invoke the skill there.
       considered complete until the ADR is authored or explicitly
       deferred with a tracking owner.
 
-   d. **Mnemos** — capture the decision with rationale and alternatives
+   d. **Vesma** — capture the decision with rationale and alternatives
       rejected:
 
       ```text
@@ -177,14 +177,14 @@ Chief of Staff first and re-invoke the skill there.
         tags=[
           "project:<slug>",
           "agent:<decision-owner-slug>",
-          "mnemos:decision",
+          "vesma:decision",
           "committee"
         ]
       )
       ```
 
-      For deferred proposals, use `mnemos:open-question` instead of
-      `mnemos:decision`, and include revisit triggers in the content.
+      For deferred proposals, use `vesma:open-question` instead of
+      `vesma:decision`, and include revisit triggers in the content.
       If an architectural contract was produced, write a second
       `vesma_add` for the contract (same tags, title
       `archcom-contract-<topic-slug>`) so the contract is findable via
@@ -354,7 +354,7 @@ on the first screen, then dive into reasoning if they need it.
 ## Vesma-ссылка
 
 - vesma_add id: <id>
-- tags: ["project:<slug>", "agent:<slug>", "mnemos:decision", "committee"]
+- tags: ["project:<slug>", "agent:<slug>", "vesma:decision", "committee"]
 - Архитектурный контракт: YYYY-MM-DD-<topic-slug>-contract.md (если создан)
 - ADR: docs/*/adr/NNNN-<topic-slug>.md (после авторства Tech Writer)
 ```
@@ -415,7 +415,7 @@ order*, with *which risks accepted*, and *which questions are still open*.
 
 - Протокол: <path>
 - ADR: docs/*/adr/NNNN-<topic-slug>.md (автор — Tech Writer)
-- Mnemos: <id>
+- Vesma: <id>
 - Связанные issue: <список>
 ```
 
@@ -428,7 +428,7 @@ drafting a committee response; do not copy the content.
 ```markdown
 ## ✅ Решение комитета
 
-- Утвердил федерацию mnemos через SSH-rsync (Phase 0) как базовый транспорт
+- Утвердил федерацию vesma через SSH-rsync (Phase 0) как базовый транспорт
 - Отклонил Go-binary broker с глубокой интеграцией — регрессия по 3 осям безопасности
 - Принял остаточный риск: кража SSH-ключа = доступ на чтение к входящей директории синхронизации
 
@@ -462,7 +462,7 @@ drafting a committee response; do not copy the content.
 > автоматический cron приемлем для однотенантного local-first развёртывания; попарный ACL (список контроля доступа) уже реализован в ADR-0016.
 >
 > **Блокирует production:**
-> ADR-0016 попарный ACL (в работе у Senior Security Engineer); `federation_access_log` (§10).
+> ADR на попарный ACL (в работе у Senior Security Engineer); `federation_access_log` (§10).
 ```
 
 Why this works: conclusion-first, verb-led bullets, one decision per
@@ -487,7 +487,7 @@ vesma_add(
   tags=[
     "project:<slug>",
     "agent:<slug>",
-    "mnemos:open-question",
+    "vesma:open-question",
     "committee",
     "committee:queue"
   ]
@@ -507,7 +507,7 @@ with `tags=["committee:queue", "project:<slug>"]`.
 
 - `architectural-committee.instructions.md` — always-loaded instruction
   defining the committee, participants, process, artefacts (protocol +
-  contract + ADR + vesma), formats, and mnemos tagging.
+  contract + ADR + vesma), formats, and vesma tagging.
 - `adr-writer` skill (in `gcw-techwriter` plugin) — the format Tech
   Writer uses to produce the ADR from committee input.
 - `response-style.instructions.md` — visual layout, telegram-style ban,

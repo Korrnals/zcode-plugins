@@ -18,7 +18,7 @@ the enhancement; the filesystem YAML is the certified baseline (canon
 §2a: detect → prefer → baseline). A hard dependency on vesma is a bug;
 a silent filesystem dump when vesma exists is the same bug in the
 other direction — the owner's memory tool already has a task mechanism
-(`mnemos:open-question` + `task:queue` + `owner:<slug>` tags, workflow
+(`vesma:open-question` + `task:queue` + `owner:<slug>` tags, workflow
 lifecycle), so use it.
 
 ### Detection (once per session, before the first store read/write)
@@ -45,7 +45,7 @@ vesma_add(
   tags=[
     "project:<project-slug>",       # exactly 1
     "agent:gcw-task-manager",       # store owner
-    "mnemos:open-question",         # task = open item until done
+    "vesma:open-question",         # task = open item until done
     "task:queue",                   # workflow-state marker
     "owner:<specialist-slug>"       # REQUIRED for task:queue entries
     # optional: "priority:P0".."priority:P3", "severity:..." as needed
@@ -53,8 +53,6 @@ vesma_add(
   title="task <ID>: <title>"
 )
 ```
-
-(legacy: the server also accepts mnemos_* tool names until 6.0)
 
 - **State transitions** use the vesma workflow lifecycle where
   available: `vesma_workflow(action="set", memory_id=<id>, to=<state>,

@@ -8,7 +8,7 @@ user-invocable: true
 tier: 1
 agents:
   - "GCW: Analytics Lead"
-  - "GCW: Data Analyst"
+  - data-analyst
   - "GCW: Product Architect"
   - "GCW: Tech Lead"
   - "GCW: Tech Writer"

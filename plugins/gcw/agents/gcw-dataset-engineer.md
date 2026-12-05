@@ -114,7 +114,7 @@ the same `session_id`.
 ## When NOT to invoke
 
 - Fine-tuning, evaluation, serving of a model → `@GCW: ML Engineer`.
-- Analytics/BI datasets, dashboards, SQL modelling → `@GCW: Data Analyst`.
+- Analytics/BI datasets, dashboards, SQL modelling → `@data-analyst`.
 - Data storage, quotas, backups → `@GCW: SRE/DevOps`.
 - No model consumes the data and none is planned — dataset work
   without a consumer is work for work's sake → `@GCW: Tech Lead`.

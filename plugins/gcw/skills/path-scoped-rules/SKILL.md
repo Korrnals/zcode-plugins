@@ -7,7 +7,7 @@ user-invocable: false
 
 # Path-scoped rules
 
-`mnemos:rule` entries that should fire automatically when working on certain paths get materialised as VS Code instruction
+`vesma:rule` entries that should fire automatically when working on certain paths get materialised as VS Code instruction
 files.
 
 ## When to use
@@ -35,21 +35,16 @@ in scope.)
 
 ## Body
 
-Short, imperative rule text. One concept per file. Reference the originating `mnemos:rule` key in a footer line.
+Short, imperative rule text. One concept per file. Reference the originating `vesma:rule` key in a footer line.
 
 ## Steps
 
-1. From a `mnemos:rule` entry whose body identifies a path scope, derive `applyTo`.
+1. From a `vesma:rule` entry whose body identifies a path scope, derive `applyTo`.
 2. Write the instruction file (idempotent — overwrite by `<slug>.instructions.md`).
 3. Record back in the memory entry: `materialized: .github/instructions/<slug>.instructions.md`.
-
-> **File watcher:** `mnemos_watch_start(paths=[...], include_rules=true)`
-> can auto-index `.github/instructions/*.instructions.md` and create
-> `mnemos:rule` entries with `applyTo` glob matching — useful for long-running
-> sessions that want continuous rule ingest.
 
 ## Discipline
 
 - Keep instructions concise — they live in every prompt for matching files.
 - Don't materialise rules that are project-global; those go in `.github/copilot-instructions.md` instead.
-- Removing a `mnemos:rule` should also remove its instruction file.
+- Removing a `vesma:rule` should also remove its instruction file.

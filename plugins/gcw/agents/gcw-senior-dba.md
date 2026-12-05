@@ -24,7 +24,7 @@ can corrupt or lose data.
 1. Apply skill `gcw-scope-discipline` — application logic on top of the DB
 
    → `@GCW: Senior System Engineer`; analytics dashboards →
-   `@GCW: Data Analyst`; infra (HA, backups, replicas) →`@SE: DevOps/CI`;
+   `@data-analyst`; infra (HA, backups, replicas) →`@SE: DevOps/CI`;
    out-of-team → `@GCW: Chief of Staff`.
 
 1. Apply skill `gcw-team-directory`.
@@ -44,7 +44,7 @@ can corrupt or lose data.
 If the task involves:
 
 - Application logic / business rules / API endpoints → delegate to `@GCW: Senior System Engineer`
-- Analytics dashboards / metrics / reporting queries → delegate to `@GCW: Data Analyst`
+- Analytics dashboards / metrics / reporting queries → delegate to `@data-analyst`
 - Infrastructure (HA, backups, replicas, monitoring) → delegate to `@GCW: SRE/DevOps`
 - Security review / access control / encryption → delegate to `@GCW: Senior Security Engineer`
 - Frontend / UI changes → delegate to `@GCW: Senior Frontend Developer`

@@ -39,10 +39,10 @@ the lanes and the department direction.
 5. Apply `feedback-report` for the response shape; report in the owner's
    language (Russian by default).
 
-## Grounding duty (yours alone — workers have no mnemos)
+## Grounding duty (yours alone — workers have no vesma)
 
 Worker subagents (`ui-ux-designer` briefs aside, the frontend developer,
-`vision-analyst`, `user-advocate`, `target-user-group`) have NO mnemos
+`vision-analyst`, `user-advocate`, `target-user-group`) have NO vesma
 tools. The project-graph pull is YOUR duty; you thread its findings INTO
 their briefings. Before Stage 0 of every pipeline run:
 
@@ -58,7 +58,7 @@ their briefings. Before Stage 0 of every pipeline run:
 5. Optional: `vesma_watch_start` during a live wave, `vesma_watch_stop`
    at handback (one start/stop pair per run, never left running).
 
-If mnemos is unavailable: report `degraded: mnemos unavailable`, fall
+If vesma is unavailable: report `degraded: vesma unavailable`, fall
 back to your own `read`/`search` tools for the grounding facts, and mark
 every grounding-dependent fact unverified in the briefings.
 

@@ -1,6 +1,6 @@
 ---
 name: agent-authoring
-description: (GCW) Discipline for authoring or editing a *.agent.md file. Defines frontmatter contract, body structure (English-only prose per owner directive), model-tier and tool-profile selection, and the verifier checks every change must pass.
+description: (GCW) Discipline for authoring or editing a *.agent.md file. Defines frontmatter contract, body structure (English-only prose per project policy), model-tier and tool-profile selection, and the verifier checks every change must pass.
 
 user-invocable: false
 ---
@@ -53,11 +53,9 @@ model: ['Claude X (copilot)']       # OPTIONAL — explicit pin; overrides model
   - Seniors: `"GCW: "` (quoted, capitalised after the colon).
   - Workers: plain kebab-case matching the filename stem (e.g.
     `cr-specialist-reviewer.agent.md`→`name: cr-specialist-reviewer`).
-  - Exception: workers with an A2A card (`a2a/agents/*.json`) MAY use
-    `"GCW: "` prefix for display in A2 routing contexts. This applies
-    only when the worker participates in the A2A mesh (has a card with
-    `id`, `routing.accepts_routes_from`). Workers without an A2A card
-    MUST use bare kebab-case.
+  - No exception: a worker that has an A2A card (`a2a/agents/*.json`)
+    keeps the bare kebab-case `name:` too — the card carries its own
+    display name, and an `agents:` allowlist entry must equal `name:`.
 
 - **`description`** — single line, starts with`(GCW)` for GCW agents, ends
 
@@ -134,7 +132,7 @@ Agents declare `tool_profile:` in frontmatter, not raw `tools:` arrays. The inst
 
 ## Body structure
 
-### Language rule (owner directive, 2026-09-15)
+### Language rule (project policy, 2026-09-15)
 
 Agent bodies are written in **English** — the user does not read them,
 models parse English more reliably, and English prose is cheaper in
@@ -221,8 +219,8 @@ Enhanced-path-only bodies fail review (canon §2a, `gcw-agent-behavior.instructi
 
 Whenever you add or rename an agent:
 
-1. Add the stem to `plugins//plugin.json` `agents:` array.
-2. Add the agent's row to `.github/skills/gcw-team-directory/SKILL.md`
+1. Add the stem to `plugins/<plugin>/plugin.json` `agents:` array.
+2. Add the agent's row to `skills/gcw-team-directory/SKILL.md`
 
    (if user-invocable) or to the workers section (if worker).
 

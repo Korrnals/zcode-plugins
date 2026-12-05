@@ -18,7 +18,7 @@ memory tools survives.
 4. **Idempotent operations.** Phase steps should be safe to re-run after compaction.
 5. **Resume protocol**: on detected resume (memory shows recent checkpoint but chat has lost detail), the agent should
    run `vesma_search` for the latest `vesma:checkpoint` and treat its `next` field as the resumption point.
-6. **Auto-collect signal:** before compaction, call `mnemos_auto_collect_status` to read the
+6. **Auto-collect signal:** before compaction, call `vesma_auto_collect_status` to read the
    compaction-detection signal vector. If `compaction_recommended: true`, write a checkpoint via `vesma_save_context`
    before the harness compacts the conversation.
 

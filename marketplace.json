@@ -27,7 +27,7 @@
     {
       "name": "gcw",
       "source": "./plugins/gcw",
-      "version": "0.2.2",
+      "version": "0.3.0",
       "description": "GCW - General Coding Workflow: a full IT-team of 46 ZCode subagents across 21 departments (engineering, frontend, QA, security, ML, product, design, research, SRE) with 124 workflow skills and 9 slash commands. Chief of Staff routes any task to the right senior; releases follow a disciplined release train. Source code and documentation: see the plugin homepage.",
       "displayName": "GCW IT-Team",
       "author": {

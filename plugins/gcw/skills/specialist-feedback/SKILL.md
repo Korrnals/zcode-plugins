@@ -14,8 +14,8 @@ Architect`) and the Architectural Committee can consume without
 re-interviewing anyone.
 
 Reference exemplar this form was harvested from:
-`agent-feedback-JTM-2026-10-30.md` (repo `jira-tempo-mcp`,
-`copilot-integration/`), owner directive 2026-10-30. Processing
+`agent-feedback-<slug>-2026-10-30.md` (repo `<internal-repo>`,
+`copilot-integration/`), project policy 2026-10-30. Processing
 pipeline: instruction `.github/instructions/specialist-feedback.instructions.md`.
 
 ## When to apply
@@ -158,5 +158,5 @@ trigger dated in the header.
 - A "patterns" section built from a single episode.
 - Feedback without the honest-unknowns section — silence about the
   unknown is a defect, not confidence.
-- Proposals that re-litigate standing owner directives without marking
-  them as directive-dependent.
+- Proposals that re-litigate standing canon rules without marking
+  them as rule-dependent.

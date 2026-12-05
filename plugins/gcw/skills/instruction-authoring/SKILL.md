@@ -138,6 +138,18 @@ that format. New instructions:
 
   behaviour → put it in `README.md` or a dedicated project doc.
 
+## Same-name instruction and skill pairs
+
+Five names exist twice on purpose — a **rule** and the **procedure** that
+applies it: `architectural-committee`, `instruction-authoring`,
+`ml-methodology-committee`, `report-forms`, `specialist-feedback`. The
+`*.instructions.md` file is the rule: injected by `applyTo:`, it states
+what must hold and why. The `SKILL.md` of the same name is the procedure:
+applied by name, it is the step-by-step run of that rule. When editing
+one, check the other — a change in obligation goes to the rule, a change
+in steps goes to the skill; the skill restates no obligation and the rule
+carries no step-by-step.
+
 ## Cross-language example rule
 
 When writing a rule about tools, languages, or stacks, show examples

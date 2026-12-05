@@ -1,3 +1,7 @@
+---
+description: "Save a checkpoint of the current project and session state without ending the session."
+---
+
 # /gcw-checkpoint
 
 Save a checkpoint of the current project/session state without ending the session.
@@ -10,5 +14,5 @@ Output:
 - blockers
 - next action
 
-Prefer Mnemos save when available; otherwise write/update `.github/memories/checkpoint-*.md` and
+Prefer Vesma save when available; otherwise write/update `.github/memories/checkpoint-*.md` and
 `.github/memories/checkpoint-latest.md`.

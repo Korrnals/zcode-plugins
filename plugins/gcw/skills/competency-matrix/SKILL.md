@@ -93,7 +93,7 @@ frontmatter `tier:` field that drives this.
 | `@GCW: Task Executor` | Worker | Bounded execution task | "Apply this exact change to file F" |
 | `@GCW: Code Reviewer` | Architect (tactical) + Specialist | Review findings, refactor triage | "Review this PR for architecture/quality/security" |
 | `@GCW: Troubleshooter` | Analyst (operational) | Root-cause hypotheses | "Why is this failing?" |
-| `@GCW: Mnemos Curator` | Worker | Memory hygiene | "Curate/rollup the memory store" |
+| `@vesma-curator` | Worker | Memory hygiene | "Curate/rollup the memory store" |
 
 ### Analysis level
 
@@ -101,7 +101,7 @@ frontmatter `tier:` field that drives this.
 |---|---|---|---|---|
 | `@GCW: Analytics Lead` | Lead (analysis) | Tier 1 (lead) | Unified analytics: user research, JTBD, market validation, metrics, dashboards, A/B experiments; coordinates tier-2 Data Analyst | "What does the data say?" |
 | `@GCW: Researcher` | Analyst | Tier 1 | External research, synthesis | "What do other teams do?" |
-| `@GCW: Data Analyst` | Analyst | Tier 2 (executor) | Metrics, SQL, A/B, dashboards | "Did this experiment work?" |
+| `@data-analyst` | Analyst | Tier 2 (executor) | Metrics, SQL, A/B, dashboards | "Did this experiment work?" |
 | `@GCW: Researcher` workers | Worker | Tier 2 (worker) | Web-scout, fact-check, summarise | "Find sources for this question" |
 | `@GCW: Troubleshooter` workers | Worker | Tier 2 (worker) | Hypothesis verify, repro test | "Test this hypothesis" |
 
@@ -111,7 +111,7 @@ frontmatter `tier:` field that drives this.
 |---|---|---|---|
 | `@GCW: Chief of Staff` | Dispatcher | Routing, team directory | "I don't know who handles this" |
 | `@GCW: Concierge` | Dispatcher | First-line user routing | "Route me to the right senior" |
-| `@GCW: Session Operator` | Worker | Session lifecycle | "Bootstrap/checkpoint this session" |
+| `@session-operator` | Worker | Session lifecycle | "Bootstrap/checkpoint this session" |
 
 ## How to use the matrix
 

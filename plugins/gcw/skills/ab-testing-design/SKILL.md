@@ -7,7 +7,7 @@ user-invocable: false
 
 # ab-testing-design
 
-Used by `GCW: Data Analyst` to run experiments that actually inform
+Used by `data-analyst` to run experiments that actually inform
 product decisions.
 
 ## Pre-test checklist

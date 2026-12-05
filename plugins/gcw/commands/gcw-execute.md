@@ -1,3 +1,8 @@
+---
+description: "Execute a concrete implementation task through the GCW executor workflow and report Focus / Output / Next."
+argument-hint: "[task — what to implement]"
+---
+
 # /gcw-execute
 
 Execute a concrete implementation task through the GCW executor workflow.

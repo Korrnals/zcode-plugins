@@ -13,7 +13,7 @@ Read line (`design-direction`) consumes. For the design role this skill
 is the counterpart of the generic `clarifying-questions` canon — the
 generic skill keeps its max-2 budget for every other agent; when a task
 is a design intake, this skill replaces that cap with the batch protocol
-below (owner directive 2026-09-30). This is the process layer that
+below (project policy, 2026-09-30). This is the process layer that
 answers «why does unguided output read as slop»: the direction was
 chosen before anyone asked what the client actually wanted the surface
 to feel like.

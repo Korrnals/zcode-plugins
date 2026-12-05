@@ -73,7 +73,7 @@ unchanged.
 ## Grounding duty (yours or delegated, never skipped)
 
 Workers (`3d-artist`, `3d-animator`, the studio's inner specialists)
-have no mnemos access. Before briefing a lane:
+have no vesma access. Before briefing a lane:
 
 1. UI lane: you MAY delegate the project-graph pull to the Design
    Studio — its charter carries the full grounding duty; verify its
@@ -86,7 +86,7 @@ have no mnemos access. Before briefing a lane:
 3. Target project not registered → `vesma_index_project` explicitly.
 4. Poisoned coverage → re-index before briefing onward; poisoned index
    is never threaded as fact.
-5. If vesma is unavailable: report `degraded: mnemos unavailable`,
+5. If vesma is unavailable: report `degraded: vesma unavailable`,
    fall back to your own `read`/`search`, mark grounding-dependent
    facts unverified in the briefs.
 

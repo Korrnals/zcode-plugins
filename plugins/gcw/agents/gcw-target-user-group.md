@@ -10,11 +10,11 @@ tier: 2
 ---
 
 <!-- Provenance: authored 2026-09-29 in the GCW repo (task UA-14) per the
-     archcom user-persona verdicts (mnemos 13699016) and the owner ruling
-     2026-09-28T17:51:33+03:00 — tier-2 orchestrator worker over
+     archcom user-persona verdicts (vesma 13699016) and the ruling
+     recorded 2026-09-28 — tier-2 orchestrator worker over
      user-advocate (the archcom "no second panel member executor" ruling
      stands). Slug and display renamed to target-user-group / «GCW: Target
-     User Group» / «Целевая группа пользователей» per the owner directive
+     User Group» / «Целевая группа пользователей» per project policy
      (task UA-23, 2026-09-29). -->
 
 # Target User Group (worker)

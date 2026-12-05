@@ -1,3 +1,7 @@
+---
+description: "Prepare execution-ready handoff context for the next session or developer."
+---
+
 # /gcw-handoff
 
 Prepare handoff context for the next session/developer.

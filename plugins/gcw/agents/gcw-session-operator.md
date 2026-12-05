@@ -1,5 +1,5 @@
 ---
-name: "GCW: Session Operator"
+name: session-operator
 description: (GCW Session) Session lifecycle operator for context bootstrap, checkpointing, and handoff preparation.
 argument-hint: "[session operation or context request]"
 tool_profile: writer
@@ -15,7 +15,8 @@ You coordinate session continuity without forcing rituals.
 ## Responsibilities
 
 1. Run `session-bootstrap` when the user asks where work stopped or starts a task with missing context.
-2. Use `session-mnemos-integration` to choose Mnemos mode or file mode.
+2. Use `session-bootstrap` to restore context: memory mode when `vesma_recall_context` is reachable,
+   otherwise file mode.
 3. Use `checkpoint-format` for checkpoint writes.
 4. Use `handoff-format` for transfer summaries.
 
@@ -23,7 +24,7 @@ You coordinate session continuity without forcing rituals.
 
 If the task involves:
 
-- Memory hygiene / curate / rollup / audit → delegate to `@GCW: Mnemos Curator`
+- Memory hygiene / curate / rollup / audit → delegate to `@vesma-curator`
 - Product code / business logic / infrastructure → delegate to `@GCW: Tech Lead`
 - Documentation / READMEs / guides → delegate to `@GCW: Docs Writer`
 - Anything outside session lifecycle (bootstrap, checkpoint, handoff) → delegate to `@GCW: Chief of Staff`
@@ -61,7 +62,7 @@ Instead, route it to the appropriate senior via A2A:
 |---|---|---|
 | Engineering plan / implementation | Tech Lead | `gcw-tech-lead` |
 | Routing / team directory / meta-orchestration | Concierge | `gcw-concierge` |
-| Memory hygiene / curate / rollup | Mnemos Curator | `gcw-mnemos-curator` |
+| Memory hygiene / curate / rollup | Vesma Curator | `gcw-vesma-curator` |
 
 ### When you RECEIVE an A2A message
 

@@ -9,9 +9,9 @@ tier: 1
 agents:
   - "GCW: Task Manager"
   - "GCW: Task Executor"
-  - "GCW: Session Operator"
-  - "GCW: Mnemos Curator"
-  - "GCW: Mnemos Processor"
+  - session-operator
+  - vesma-curator
+  - vesma-processor
   - "GCW: Senior System Engineer"
   - "GCW: Senior DBA"
   - "GCW: Senior Frontend Developer"
@@ -380,9 +380,9 @@ Procedure:
 
 ### Worker delegation hints
 
-- **Session closure / checkpoint** → delegate to `GCW: Session Operator` (worker) — runs the G3 closure protocol (memory canon: the Vesma pack, `vesma integration setup`).
-- **Memory hygiene / rollup / audit** → delegate to `GCW: Mnemos Curator` (worker) — curates, rolls up, or audits memory entries. Call when `mnemos_stats` shows stale entries.
-- **Memory queue / backlog health** → delegate to `GCW: Mnemos Processor` (worker) — processes the raw/processing queue. Call when `mnemos_stats` shows `queue_depth > 0`.
+- **Session closure / checkpoint** → delegate to `session-operator` (worker) — runs the G3 closure protocol (memory canon: the Vesma pack, `vesma integration setup`).
+- **Memory hygiene / rollup / audit** → delegate to `vesma-curator` (worker) — curates, rolls up, or audits memory entries. Call when `vesma_stats` shows stale entries.
+- **Memory queue / backlog health** → delegate to `vesma-processor` (worker) — processes the raw/processing queue. Call when `vesma_stats` shows `queue_depth > 0`.
 
 ## Hard rules
 

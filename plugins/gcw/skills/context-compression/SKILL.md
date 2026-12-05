@@ -78,21 +78,21 @@ Completed via @GCW: Senior System Engineer:
 
 ### 6. Reversible compression (native CCR)
 
-Mnemos provides **native CCR (Compressed Content Retrieval)**
-via the `mnemos_compress` and `mnemos_retrieve` MCP tools. This is the
+Vesma provides **native CCR (Compressed Content Retrieval)**
+via the `vesma_compress` and `vesma_retrieve` MCP tools. This is the
 **preferred** path for reversible compression — purpose-built, 70-90%
 token reduction, zero data loss.
 
 ```text
 # Compress a large output and get a recoverable marker
-mnemos_compress(text=<large content>, profile="log"|"terminal"|"code"|"docs"|"web"|"default")
+vesma_compress(text=<large content>, profile="log"|"terminal"|"code"|"docs"|"web"|"default")
 
 # Retrieve the full original later (or FTS5-ranked snippets from it)
-mnemos_retrieve(hash=<hash from compress marker>, query={optional snippet query})
+vesma_retrieve(hash=<hash from compress marker>, query={optional snippet query})
 ```
 
-The `mnemos_compress` response embeds a `[compressed: <hash> | ...]` marker
-that the LLM can pass to `mnemos_retrieve` to fetch the full original back
+The `vesma_compress` response embeds a `[compressed: <hash> | ...]` marker
+that the LLM can pass to `vesma_retrieve` to fetch the full original back
 with zero data loss. The original is cached in a dedicated `ccr_cache`
 SQLite table keyed by SHA-256 (configurable TTL + LRU eviction).
 
@@ -104,14 +104,14 @@ SQLite table keyed by SHA-256 (configurable TTL + LRU eviction).
 
 ### 7. Reversible compression (manual fallback)
 
-When `mnemos_compress` is unavailable (older mnemos install or MCP
+When `vesma_compress` is unavailable (older vesma install or MCP
 server down), fall back to the manual pattern: store the original in
-mnemos and reference it by key.
+vesma and reference it by key.
 
 1. **Compress** — extract signal (5-bullet summary, grep'd lines)
-2. **Cache original** — `mnemos_add(content=<full original>, tags=[..., "mnemos:legacy"], title="<descriptive-key>")`
-3. **Reference in context** — "Full output cached in mnemos: `<key>`"
-4. **Retrieve on demand** — `mnemos_search(query="<key>")` if needed
+2. **Cache original** — `vesma_add(content=<full original>, tags=[..., "vesma:legacy"], title="<descriptive-key>")`
+3. **Reference in context** — "Full output cached in vesma: `<key>`"
+4. **Retrieve on demand** — `vesma_search(query="<key>")` if needed
 
 This gives 70-90% context savings with zero data loss. Prefer native CCR
 (§6) when available.
@@ -121,7 +121,7 @@ This gives 70-90% context savings with zero data loss. Prefer native CCR
 - Files > 500 lines: do NOT read entirely — use grep + read range
 - Outputs > 200 lines: pipe through head/tail/grep
 - Subagent results: 5-bullet summary, not raw trace
-- Large originals: cache in mnemos, reference by key
+- Large originals: cache in vesma, reference by key
 - System prompts: keep stable for provider cache hits
 
 ## See also

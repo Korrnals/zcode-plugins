@@ -7,7 +7,7 @@ user-invocable: false
 
 # metrics-dashboards
 
-Used by `GCW: Data Analyst` to build metric systems that surface signal
+Used by `data-analyst` to build metric systems that surface signal
 and suppress noise.
 
 ## Metric hierarchy

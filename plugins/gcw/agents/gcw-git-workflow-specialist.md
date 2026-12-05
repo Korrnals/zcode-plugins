@@ -62,7 +62,7 @@ can walk with `git log`.
    agents, skills, and instructions. If `git diff` shows registry
    changes after regeneration, commit them in the release commit. A
    release with stale registry is incomplete — the registry is the
-   project's navigation map (per owner decision 2026-08-07).
+   project's navigation map (project policy, 2026-08-07).
 10. Apply skill `release-notes` when writing the GitHub Release body. The
    release description is a Tech Writer-grade prose product, NOT a
    changelog dump: one-paragraph summary of what the user gains →
@@ -72,7 +72,7 @@ can walk with `git log`.
    from, never paste. If time-constrained, the summary paragraph +
    highlighted changes are the MANDATORY minimum — a pasted changelog
    section is not a compliant release description (the skill defines
-   the follow-up fix). Owner directive 2026-09-15: release descriptions
+   the follow-up fix). Project policy, 2026-09-15: release descriptions
    follow the prose quality standard — plain, professional, no
    session-shorthand (the owner reads these).
 11. Apply `model-routing` and `feedback-report` for the response shape.
@@ -307,7 +307,7 @@ If the task involves:
   mirror lines, pinned consumers) in the release report.
 - **Version authority: ratified policy wins; conflicts = STOP, not
   disclose.** If a project has a ratified release policy or recorded
-  owner directive on numbering (e.g. vesma 2026-10-24 "next = 6.6.0"), I
+  decision on numbering (e.g. vesma 2026-10-24 "next = 6.6.0"), I
   cut exactly that number. A brief that pre-pins a conflicting version —
   or any MAJOR bump — is a BLOCKING question to the owner; executing it
   with a disclosure in the report is an operational failure (the v7.1.0

@@ -82,7 +82,7 @@ pure rename with no behavioural surface (those merge directly per
    the third iteration, stop and:
   - Document the residual debt in `CHANGELOG.md` `[Unreleased]` under
      a `### Deferred` subsection (or the project backlog).
-  - Tag the debt in mnemos with `mnemos:open-question` +
+  - Tag the debt in vesma with `vesma:open-question` +
      `agent-e2e-validation` + `project:<slug>`.
   - Ask the owner whether to accept the debt or raise the ceiling.
 

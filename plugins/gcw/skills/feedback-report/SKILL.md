@@ -123,10 +123,10 @@ ANY of these are true:
 
 | Situation | vesma subtype | Why |
 |-----------|-----------|-----|
-| Wrong path corrected — went down X, realized error, switched to Y | `mnemos:bug-pattern` | Future agents avoid the same wrong path |
-| Non-trivial decision — considered alternatives, chose one with rationale | `mnemos:decision` | Future agents know why this approach was chosen |
-| Surprising finding — discovered something the initiator didn't expect | `mnemos:learning` | Valuable for all agents, not just the initiator |
-| Architectural conclusion — affects other domains | `mnemos:decision` | Cross-cutting impact must be visible |
+| Wrong path corrected — went down X, realized error, switched to Y | `vesma:bug-pattern` | Future agents avoid the same wrong path |
+| Non-trivial decision — considered alternatives, chose one with rationale | `vesma:decision` | Future agents know why this approach was chosen |
+| Surprising finding — discovered something the initiator didn't expect | `vesma:learning` | Valuable for all agents, not just the initiator |
+| Architectural conclusion — affects other domains | `vesma:decision` | Cross-cutting impact must be visible |
 
 Routine tasks (read file, fix typo, passing test) — do NOT write trace
 to vesma. That is noise.
@@ -148,14 +148,12 @@ vesma_add(
     "project:{slug}",              # required — binds to codebase
     "agent:{executor-slug}",       # required — who performed the work
     "source:{initiator-slug}",     # optional — only if delegated (omit if self-initiated)
-    "mnemos:bug-pattern"           # required — concrete subtype, NOT literal "{subtype}"
+    "vesma:bug-pattern"           # required — concrete subtype, NOT literal "{subtype}"
   ],
   title="trace-{task-slug}-{date}"
 )
 
 ```
-
-(legacy: the server also accepts mnemos_* tool names until 6.0)
 
 ### Tag semantics
 

@@ -71,7 +71,7 @@ re-checks the same rules at creation.
   language when that project itself works in it — tasks are artefacts
   the owner reads.
 
-Example (vesmaro-eyes-style):
+Example (research-project style):
 
 - BAD: title `Починить вьюпорт`, acceptance `работает корректно`, no why.
 - GOOD: title `Fix viewport height recalculation on the compare page`;

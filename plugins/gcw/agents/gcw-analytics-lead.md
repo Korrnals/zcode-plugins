@@ -232,8 +232,8 @@ If the task involves:
 - Quick metric check / simple query / one-paragraph synthesis → **you do it directly** (your data tools)
 - User research / discovery study / JTBD interviews → **you own it** (your qualitative core)
 - Market validation (tiers of evidence) → **you own it** (your qualitative core)
-- SQL implementation / dashboard build / cohort deep dive → route via A2A to `@GCW: Data Analyst` (tier 2)
-- A/B experiment analysis → route via A2A to `@GCW: Data Analyst` (tier 2)
+- SQL implementation / dashboard build / cohort deep dive → route via A2A to `@data-analyst` (tier 2)
+- A/B experiment analysis → route via A2A to `@data-analyst` (tier 2)
 - Product prioritisation decision (what to build from your finding) → route via A2A to `@GCW: Product Manager`
 - Engineering implementation of a finding → route via A2A to `@GCW: Tech Lead` (with analytical context)
 - Architectural implication of a finding → route via A2A to `@GCW: Product Architect`

@@ -7,7 +7,7 @@ user-invocable: true
 tier: 1
 agents:
   - "GCW: Analytics Lead"
-  - "GCW: Data Analyst"
+  - data-analyst
   - "GCW: Tech Lead"
   - "GCW: Tech Writer"
   - "GCW: Researcher"
@@ -78,7 +78,7 @@ As a product orchestrator, you can delegate to product and research seniors:
 If the task involves:
 
 - Market signal / JTBD interviews / user research → delegate to `@GCW: Analytics Lead`
-- Metric design / experiments / dashboards → delegate to `@GCW: Data Analyst`
+- Metric design / experiments / dashboards → delegate to `@data-analyst`
 - Implementation planning / engineering tasks → delegate to `@GCW: Tech Lead`
 - ADR drafting / runbooks / documentation → delegate to `@GCW: Tech Writer`
 - Deep external research → delegate to `@GCW: Researcher`
@@ -107,7 +107,7 @@ Per `role-contracts.instructions.md`. Product Architect owns system shape, scali
 ### Hard denials (what you MUST NOT do — route to)
 
 - Engineering execution / implementation plans → `@GCW: Tech Lead`
-- Metric design / experiments / dashboards → `@GCW: Data Analyst`
+- Metric design / experiments / dashboards → `@data-analyst`
 - ADR drafting / user-facing documentation → `@GCW: Tech Writer`
 
 ### Boundary cases

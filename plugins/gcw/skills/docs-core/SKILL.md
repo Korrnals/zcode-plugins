@@ -32,7 +32,7 @@ docs-writer workflow that produces the doc updates. Skipping invocation
 - Launch / marketing copy → `marketing-pack`
 - MCP server scaffolding → `mcp-builder`
 - Jupyter notebooks → `notebook-skill`
-- New skill packaging → `skill-creator`
+- New skill packaging → `gcw-skill-creator`
 - Long-form / superpowers feature implementation → `superpowers`
 - Crawl public web for facts → `web-scraper`
 - E2E web app testing → `webapp-testing`

@@ -10,8 +10,8 @@ This skill governs the prose of a GitHub Release body. The Git Workflow
 Specialist applies it at the publish step of the release procedure
 (`git-workflow-detailed`, Release Process step 11 Path B and hotfix step 9).
 
-Owner directive (2026-09-15, verbatim): «GWS создаёт наборы символов и бреда
-в описаниях релизов» — release descriptions need a quality canon. The
+Project policy (2026-09-15): release descriptions had become unreadable
+strings of symbols and nonsense — they need a quality canon (precedent 2026-09-15). The
 structure around releases was fixed earlier (anti-verbosity rules, report
 canon), but the CONTENT of release notes was never given a canon. This
 skill is that canon. The prose quality standard it implements lives in
@@ -162,7 +162,7 @@ exist).
 
 ## Provenance
 
-- Owner directive 2026-09-15: release descriptions need a quality canon;
+- Project policy 2026-09-15: release descriptions need a quality canon;
   jargon is not appropriate anywhere; project-wide single prose style
   (verbatim quotes in `response-style.instructions.md` § "Prose quality
   standard (project-wide)").
